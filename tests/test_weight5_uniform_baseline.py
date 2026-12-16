@@ -181,12 +181,14 @@ def test_historical_evaluator_and_runtime_sources_are_pinned():
         item["local_verified"] and item["git_object_verified"]
         for item in evidence["runtime_components"].values()
     )
-    # evaluation/bb_code.py (commit 1b2ebca added exponent-type validation) and
     # evaluation/evaluator.py (the MILP all-timeout branch stopped reporting an
-    # uncertified lower bound) no longer match their historical pins
-    # byte-for-byte; they are accepted only via the documented, reviewed
-    # inert-revision fallback, not a silent re-pin.
-    revised = ("evaluation/bb_code.py", "evaluation/evaluator.py")
+    # uncertified lower bound, among other None-safety changes) no longer
+    # matches its historical pin byte-for-byte; it is accepted only via the
+    # documented, reviewed inert-revision fallback, not a silent re-pin.
+    # evaluation/bb_code.py matches its historical pin directly here (the
+    # exponent-type validation commit this fallback also covers never
+    # reached this tree), so it is not in the revised set.
+    revised = ("evaluation/evaluator.py",)
     for path in revised:
         item = evidence["runtime_components"][path]
         assert item["local_verified_via"] == "reviewed_inert_revision"

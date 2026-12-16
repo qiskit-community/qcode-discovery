@@ -367,10 +367,12 @@ def _decode_channel(
     *,
     osd_method: str = "osd_0",
     osd_order: int = 0,
+    bp_method: str = "product_sum",
     max_bp_iter: int = 100,
     error_rate: float = 0.05,
     rng: np.random.Generator,
-) -> int:
+    return_witness: bool = False,
+) -> int | tuple[int, np.ndarray | None]:
     """Run BP-OSD on a single Pauli channel with achievable syndrome sampling.
 
     Args:
@@ -378,18 +380,29 @@ def _decode_channel(
         logical_matrix: (num_logicals, n) binary matrix of logical projections.
             Only rows with at least one nonzero entry are used.
         num_trials: Number of decoding trials.
+        bp_method: BP update rule passed through to ``BpOsdDecoder``
+            (``"product_sum"`` or ``"minimum_sum"``). Additive -- existing
+            callers keep the prior hardcoded default.
+        return_witness: If True, also return the channel-projected operator
+            (length-n, in this channel's basis, not yet lifted to a full
+            symplectic operator) achieving the minimum weight, or None if
+            none was found.
 
     Returns:
-        Minimum Hamming weight found (upper bound on channel distance).
+        Minimum Hamming weight found (upper bound on channel distance), or
+        ``(weight, witness)`` if ``return_witness`` is True.
     """
     n = check_matrix.shape[1]
+
+    def _done(w: int, witness: np.ndarray | None):
+        return (w, witness) if return_witness else w
 
     # Filter to logicals with nonzero projection onto this channel
     nonzero_mask = logical_matrix.any(axis=1)
     active_logicals = logical_matrix[nonzero_mask]
 
     if active_logicals.shape[0] == 0:
-        return n  # No logicals in this channel
+        return _done(n, None)  # No logicals in this channel
 
     # Strip zero rows from check_matrix (e.g. CSS codes have zero X-part
     # in Z-stabilizers).  Zero rows are degenerate constraints that cause
@@ -406,12 +419,12 @@ def _decode_channel(
         # channel-projected Hamming weights as fallback -- for mixed
         # channels, the projection can be 3-5x lighter than the true
         # symplectic weight, giving spuriously low distance estimates.
-        return n
+        return _done(n, None)
 
     decoder = BpOsdDecoder(
         effective_H,
         error_rate=error_rate,
-        bp_method="product_sum",
+        bp_method=bp_method,
         osd_method=osd_method,
         osd_order=osd_order,
         max_iter=max_bp_iter,
@@ -422,6 +435,7 @@ def _decode_channel(
 
     syndrome = np.zeros(num_checks + num_active, dtype=np.uint8)
     min_weight = n
+    best_witness = None
 
     for _ in range(num_trials):
         if achievable_basis is not None:
@@ -449,8 +463,10 @@ def _decode_channel(
             w = int(np.sum(result))
             if 0 < w < min_weight:
                 min_weight = w
+                if return_witness:
+                    best_witness = result.copy()
 
-    return min_weight
+    return _done(min_weight, best_witness)
 
 
 def _decode_symplectic(
@@ -460,17 +476,30 @@ def _decode_symplectic(
     *,
     osd_method: str = "osd_0",
     osd_order: int = 0,
+    bp_method: str = "product_sum",
     max_bp_iter: int = 100,
     error_rate: float = 0.05,
     rng: np.random.Generator,
-) -> int:
+    return_witness: bool = False,
+) -> int | tuple[int, np.ndarray | None]:
     """Run BP-OSD on the full 2n-column symplectic matrix.
 
     Fallback for strongly non-CSS codes where channel decomposition
     fails.  Returns min symplectic weight (not Hamming weight).
+
+    Args:
+        return_witness: If True, also return the full-length 2n operator
+            (standard ``[x | z]`` ordering) achieving the minimum symplectic
+            weight, or None if none was found. ``_symplectic_syndrome_matrix``
+            builds its columns as ``[z | x]`` relative to the *stabilizer*
+            rows, which makes the decoder's solution vector come back
+            already in ``[x | z]`` operator ordering -- no reordering needed.
     """
     two_n = stab.shape[1]
     n = two_n // 2
+
+    def _done(sw: int, witness: np.ndarray | None):
+        return (sw, witness) if return_witness else sw
 
     effective_H = _symplectic_syndrome_matrix(np.vstack([stab, logicals]))
     num_stabs = stab.shape[0]
@@ -479,12 +508,18 @@ def _decode_symplectic(
     if not _safe_for_bposd(effective_H):
         # Degenerate matrix -- return min symplectic weight of logicals directly
         weights = [symplectic_weight(logicals[i]) for i in range(num_logicals)]
-        return min(w for w in weights if w > 0) if any(w > 0 for w in weights) else n
+        if not any(w > 0 for w in weights):
+            return _done(n, None)
+        min_sw = min(w for w in weights if w > 0)
+        if not return_witness:
+            return min_sw
+        best_idx = next(i for i in range(num_logicals) if weights[i] == min_sw)
+        return _done(min_sw, logicals[best_idx].copy())
 
     decoder = BpOsdDecoder(
         effective_H,
         error_rate=error_rate,
-        bp_method="product_sum",
+        bp_method=bp_method,
         osd_method=osd_method,
         osd_order=osd_order,
         max_iter=max_bp_iter,
@@ -492,6 +527,7 @@ def _decode_symplectic(
 
     syndrome = np.zeros(num_stabs + num_logicals, dtype=np.uint8)
     min_sw = n
+    best_witness = None
 
     for _ in range(num_trials):
         logical_bits = np.zeros(num_logicals, dtype=np.uint8)
@@ -506,8 +542,10 @@ def _decode_symplectic(
             sw = symplectic_weight(result)
             if 0 < sw < min_sw:
                 min_sw = sw
+                if return_witness:
+                    best_witness = result.copy()
 
-    return min_sw
+    return _done(min_sw, best_witness)
 
 
 def estimate_distance_noncss(
@@ -519,7 +557,8 @@ def estimate_distance_noncss(
     max_bp_iter: int = 100,
     error_rate: float = 0.05,
     seed: int | None = None,
-) -> int:
+    return_witness: bool = False,
+) -> int | tuple[int, np.ndarray | None]:
     """Estimate non-CSS code distance via multi-channel BP-OSD.
 
     Runs BP-OSD on X, Z, Y, and random mixed channels, plus a full
@@ -536,20 +575,25 @@ def estimate_distance_noncss(
         max_bp_iter: Maximum BP iterations.
         error_rate: Channel error rate for BP initialization.
         seed: Random seed for reproducibility.
+        return_witness: If True, also return the full 2n symplectic
+            operator (standard ``[x | z]`` ordering) achieving the minimum
+            weight across every channel, lifted back from whichever
+            channel produced it, or None if none was found.
 
     Returns:
-        Upper bound on symplectic-weight code distance.
+        Upper bound on symplectic-weight code distance, or
+        ``(weight, witness)`` if ``return_witness`` is True.
     """
     n = code.num_qudits
     k = code.dimension
     if k == 0:
-        return n
+        return (n, None) if return_witness else n
 
     stab = np.array(code.matrix, dtype=int) % 2
     logicals = get_symplectic_logicals(code)
 
     if logicals.shape[0] == 0:
-        return n
+        return (n, None) if return_witness else n
 
     S_x = stab[:, :n]   # X-parts of stabilizers
     S_z = stab[:, n:]    # Z-parts of stabilizers
@@ -574,26 +618,40 @@ def estimate_distance_noncss(
     trials_symplectic = num_trials - trials_x - trials_z - trials_y - trials_mixed
 
     d_best = n
+    best_witness = None
+
+    def _consider(w: int, lift):
+        # ``lift`` is a zero-arg callable building the full 2n witness --
+        # only invoked on a strict improvement, so per-channel lifting cost
+        # is paid at most once per better result found.
+        nonlocal d_best, best_witness
+        if w < d_best:
+            d_best = w
+            if return_witness:
+                best_witness = lift()
 
     # X-channel: pure X errors, detected by Z-parts of stabilizers
-    d_x = _decode_channel(
-        S_z, L_z, trials_x, rng=rng, **decoder_kwargs,
+    d_x, wit_x = _decode_channel(
+        S_z, L_z, trials_x, rng=rng, return_witness=True, **decoder_kwargs,
     )
-    d_best = min(d_best, d_x)
+    if wit_x is not None:
+        _consider(d_x, lambda: np.concatenate([wit_x, np.zeros(n, dtype=int)]))
 
     # Z-channel: pure Z errors, detected by X-parts of stabilizers
-    d_z = _decode_channel(
-        S_x, L_x, trials_z, rng=rng, **decoder_kwargs,
+    d_z, wit_z = _decode_channel(
+        S_x, L_x, trials_z, rng=rng, return_witness=True, **decoder_kwargs,
     )
-    d_best = min(d_best, d_z)
+    if wit_z is not None:
+        _consider(d_z, lambda: np.concatenate([np.zeros(n, dtype=int), wit_z]))
 
     # Y-channel: Y errors (e_x = e_z), detected by (S_x + S_z)
     S_y = (S_x + S_z) % 2
     L_y = (L_x + L_z) % 2
-    d_y = _decode_channel(
-        S_y, L_y, trials_y, rng=rng, **decoder_kwargs,
+    d_y, wit_y = _decode_channel(
+        S_y, L_y, trials_y, rng=rng, return_witness=True, **decoder_kwargs,
     )
-    d_best = min(d_best, d_y)
+    if wit_y is not None:
+        _consider(d_y, lambda: np.concatenate([wit_y, wit_y]))
 
     # Random mixed channels: for a random binary mask m, assign X (m_i=0)
     # or Z (m_i=1) to each qubit.  Use many diverse masks (~20 trials each)
@@ -609,19 +667,29 @@ def estimate_distance_noncss(
         S_mixed = (S_z * (1 - mask) + S_x * mask) % 2
         L_mixed = (L_z * (1 - mask) + L_x * mask) % 2
 
-        d_mixed = _decode_channel(
-            S_mixed, L_mixed, trials_per_mixed, rng=rng, **decoder_kwargs,
+        d_mixed, wit_mixed = _decode_channel(
+            S_mixed, L_mixed, trials_per_mixed, rng=rng, return_witness=True,
+            **decoder_kwargs,
         )
-        d_best = min(d_best, d_mixed)
+        if wit_mixed is not None:
+            # mask=0 -> X, mask=1 -> Z (matches the mixed-channel construction).
+            _consider(
+                d_mixed,
+                lambda wm=wit_mixed, mk=mask: np.concatenate(
+                    [wm * (1 - mk), wm * mk],
+                ).astype(int),
+            )
 
     # Full symplectic fallback: always run to catch strongly non-CSS codes
     # where channel decomposition fails (logicals require mixed Y support).
-    d_symp = _decode_symplectic(
-        stab, logicals, trials_symplectic, rng=rng, **decoder_kwargs,
+    d_symp, wit_symp = _decode_symplectic(
+        stab, logicals, trials_symplectic, rng=rng, return_witness=True,
+        **decoder_kwargs,
     )
-    d_best = min(d_best, d_symp)
+    if wit_symp is not None:
+        _consider(d_symp, lambda: np.asarray(wit_symp, dtype=int))
 
-    return d_best
+    return (d_best, best_witness) if return_witness else d_best
 
 
 def estimate_distance_noncss_osdcs(

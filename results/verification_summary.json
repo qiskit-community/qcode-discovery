@@ -1,0 +1,55 @@
+{
+  "M_promoted_css": 3,
+  "N_promoted_pbb": 681,
+  "certainty_counts": {
+    "exact": 681,
+    "upper_bound": 3
+  },
+  "last_attempt_started_at": "2026-12-16T17:57:16.741971+00:00",
+  "protocol_hash": "0ebe97bde954b6f5f2330f0723c2c67abdc701b3eb91cbc5a24e02b62670c7fc",
+  "schema_version": "verification-pool-v1",
+  "solver_config": {
+    "css_fallback": {
+      "decoder_configs": [
+        "OSD_0/product_sum",
+        "OSD_CS10/product_sum",
+        "OSD_CS10/minimum_sum"
+      ],
+      "seeds": [
+        42,
+        137,
+        2024,
+        7777,
+        31415,
+        99991,
+        54321,
+        11111,
+        77777,
+        33333
+      ],
+      "trials_per_batch": 5000
+    },
+    "milp": {
+      "early_stop": null,
+      "timeout_per_logical": 300,
+      "total_timeout": 3600
+    },
+    "pbb_fallback": {
+      "num_trials": 5000,
+      "seeds": [
+        42,
+        137,
+        2024,
+        7777,
+        31415
+      ]
+    },
+    "solver_threads_per_worker": 1,
+    "witness_validator_version": 1
+  },
+  "state_counts": {
+    "complete": 684
+  },
+  "total_candidates": 684,
+  "total_solver_wall_time_s": 48529.293185707415
+}

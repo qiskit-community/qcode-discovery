@@ -5,8 +5,7 @@ Rice (arXiv:1108.5738, 2011) and reused by Bravyi et al. (arXiv:2308.07915,
 which cites Landahl-Anderson-Rice as the source of the method) with
 optimizations for use during evolutionary search:
 
-  - Early exit when d drops to ``early_stop`` threshold (the result is then
-    an upper bound only: ``exact`` requires every logical objective solved)
+  - Early exit when d drops to ``early_stop`` threshold
   - Cross-type early exit: skip d_X if d_Z already ≤ early_stop
   - Per-code total timeout (not just per-logical)
   - d_Z computed before d_X (cheaper to determine d is low)
@@ -43,8 +42,11 @@ def get_code_matrices(code):
     return hx, hz, lx, lz
 
 
-def symplectic_weight_bound(code):
+def symplectic_weight_bound(code, return_witness=False):
     """Upper bound on code distance from symplectic logical operator weights.
+
+    CSS codes only (uses qldpc's CSS logical-operator API); the non-CSS
+    counterpart is ``evaluation.pbb_code.symplectic_weight_bound_pbb``.
 
     Returns the minimum Hamming weight across all logical operators obtained
     via Gaussian elimination (the initial symplectic basis).  This is a valid
@@ -53,20 +55,39 @@ def symplectic_weight_bound(code):
     Cost: milliseconds (no solver, just GF(2) linear algebra already done
     by qldpc internally).
 
+    Args:
+        code: qldpc CSS code instance.
+        return_witness: if True, also return the achieving logical operator
+            as ``(witness_x, witness_z)`` (n,) int arrays. Purely additive --
+            the default 3-tuple return is unchanged.
+
     Returns:
-        (d_upper, d_x_upper, d_z_upper) -- ints.
+        (d_upper, d_x_upper, d_z_upper) -- ints; with ``return_witness=True``,
+        (d_upper, d_x_upper, d_z_upper, witness_x, witness_z), where the
+        witness is None/None when the code has no logical operators.
     """
+    n = code.num_qudits
     lx = np.array(code.get_logical_ops(Pauli.X), dtype=int) % 2
     lz = np.array(code.get_logical_ops(Pauli.Z), dtype=int) % 2
 
-    d_x_upper = int(np.min(np.sum(lx, axis=1))) if lx.size > 0 else code.num_qudits
-    d_z_upper = int(np.min(np.sum(lz, axis=1))) if lz.size > 0 else code.num_qudits
+    d_x_upper = int(np.min(np.sum(lx, axis=1))) if lx.size > 0 else n
+    d_z_upper = int(np.min(np.sum(lz, axis=1))) if lz.size > 0 else n
     d_upper = min(d_x_upper, d_z_upper)
 
-    return d_upper, d_x_upper, d_z_upper
+    if not return_witness:
+        return d_upper, d_x_upper, d_z_upper
+
+    witness_x = witness_z = None
+    if lx.size > 0 and d_x_upper <= d_z_upper:
+        witness_x = lx[int(np.argmin(np.sum(lx, axis=1)))].copy()
+        witness_z = np.zeros(n, dtype=int)
+    elif lz.size > 0:
+        witness_x = np.zeros(n, dtype=int)
+        witness_z = lz[int(np.argmin(np.sum(lz, axis=1)))].copy()
+    return d_upper, d_x_upper, d_z_upper, witness_x, witness_z
 
 
-def ilp_min_weight(check_matrix, logical_op, timeout=30):
+def ilp_min_weight(check_matrix, logical_op, timeout=30, return_witness=False):
     """Find minimum-weight operator orthogonal to checks, anticommuting with logical_op.
 
     Formulation: binary variables x_j for each of n qubits, with mod-2
@@ -76,11 +97,17 @@ def ilp_min_weight(check_matrix, logical_op, timeout=30):
         check_matrix: (m, n) binary matrix of stabilizer checks.
         logical_op: (n,) binary vector of a logical operator.
         timeout: solver time limit in seconds.
+        return_witness: if True, also return the winning (n,) binary
+            operator vector as a third tuple element. Purely additive --
+            existing callers that unpack a 2-tuple are unaffected since
+            this defaults to False.
 
     Returns:
         (weight, optimal) tuple: weight is the minimum weight found (int),
         optimal is True if proven optimal.  Returns (None, False) when no
         feasible solution was found at all (infeasibility or no incumbent).
+        When ``return_witness=True``, returns (weight, optimal, witness)
+        instead, with witness a (n,) int array (or None when infeasible).
     """
     m, n = check_matrix.shape
     num_vars = n + m + 1  # [x_0..x_{n-1}, s_0..s_{m-1}, t]
@@ -135,7 +162,12 @@ def ilp_min_weight(check_matrix, logical_op, timeout=30):
 
     if result.x is not None:
         w = int(round(result.fun))
+        if return_witness:
+            witness = np.round(result.x[:n]).astype(int)
+            return w, result.success, witness
         return w, result.success  # success=True means proven optimal
+    if return_witness:
+        return None, False, None
     return None, False
 
 
@@ -146,7 +178,8 @@ def compute_distance_milp(
     total_timeout: int = 120,
     early_stop: int | None = 4,
     verbose: bool = False,
-) -> tuple[int, dict]:
+    capture_witness: bool = False,
+) -> tuple[int | None, dict]:
     """Compute exact code distance via MILP with early-exit optimizations.
 
     Optimizations over the basic ILP approach:
@@ -161,16 +194,23 @@ def compute_distance_milp(
         code: qldpc BBCode instance.
         timeout_per_logical: Max seconds per individual ILP solve.
         total_timeout: Max total seconds for the entire distance computation.
-        early_stop: Stop immediately when d ≤ this value; the result is
-            then an upper bound with ``exact=False``. Pass ``None`` to
+        early_stop: Stop immediately when d ≤ this value. Pass ``None`` to
             disable early stopping and iterate over every logical (required
             when the goal is to certify an exact distance).
         verbose: Log progress.
+        capture_witness: if True, ``details["witness"]`` carries the
+            winning operator as ``{"x": [...], "z": [...]}`` (or None on
+            a no-incumbent timeout). Purely additive -- when False (the
+            default) the returned dict is byte-identical to before this
+            parameter existed, so existing callers are unaffected.
 
     Returns:
         (d, details) where d is the exact distance (or best upper bound on
         timeout) and details contains d_x, d_z, num_logicals_checked, time_s,
         and exact (bool indicating whether the result is provably exact).
+        d is None when no distance is known: a no-incumbent timeout
+        (``details["all_timeout"]``) or a k=0 code, whose distance is
+        undefined (``details["bound_kind"] == "undefined_k0"``).
     """
     # Convert 0 = unlimited to effectively infinite budget
     if timeout_per_logical <= 0:
@@ -181,9 +221,10 @@ def compute_distance_milp(
     n = code.num_qudits
     k = code.dimension
     if k == 0:
-        return n, {"d_x": n, "d_z": n, "k": 0, "exact": True,
-                    "num_logicals_checked": 0, "total_logicals": 0,
-                    "time_s": 0.0}
+        return None, {"d_x": None, "d_z": None, "k": 0, "exact": False,
+                      "weight": None, "bound_kind": "undefined_k0",
+                      "num_logicals_checked": 0, "total_logicals": 0,
+                      "time_s": 0.0}
 
     hx, hz, lx, lz = get_code_matrices(code)
     t_start = time.monotonic()
@@ -204,15 +245,23 @@ def compute_distance_milp(
     # --- Z-distance: min-weight Z-op commuting with X-checks ---
     d_z = n
     any_z_found = False  # Any feasible solution (optimal or incumbent)
+    z_witness = None  # (n,) binary vector, weight == d_z once any_z_found
     for i in range(k):
         remaining = _remaining()
         if remaining <= 0:
             all_solved = False
             break
         timeout = min(timeout_per_logical, remaining)
-        w, optimal = ilp_min_weight(hx, lx[i], timeout=timeout)
+        if capture_witness:
+            w, optimal, witness = ilp_min_weight(hx, lx[i], timeout=timeout,
+                                                  return_witness=True)
+        else:
+            w, optimal = ilp_min_weight(hx, lx[i], timeout=timeout)
+            witness = None
         logicals_checked += 1
         if w is not None:
+            if capture_witness and (z_witness is None or w < d_z):
+                z_witness = witness
             d_z = min(d_z, w)
             any_z_found = True
             if optimal:
@@ -240,7 +289,7 @@ def compute_distance_milp(
         # d_z ≤ early_stop was found as a feasible solution (optimal or
         # incumbent). Either way, d ≤ d_z is a valid upper bound.
         # exact=False because d_x was not computed -- we cannot prove d_x >= d_z.
-        return d, {
+        details = {
             "d_x": n,  # Not computed
             "d_z": d_z,
             "k": k,
@@ -253,19 +302,33 @@ def compute_distance_milp(
             "time_s": elapsed,
             "timeout_per_logical": timeout_per_logical,
         }
+        if capture_witness:
+            details["witness"] = {
+                "x": [0] * n,
+                "z": z_witness.tolist(),
+            }
+        return d, details
 
     # --- X-distance: min-weight X-op commuting with Z-checks ---
     d_x = n
     any_x_found = False
+    x_witness = None  # (n,) binary vector, weight == d_x once any_x_found
     for i in range(k):
         remaining = _remaining()
         if remaining <= 0:
             all_solved = False
             break
         timeout = min(timeout_per_logical, remaining)
-        w, optimal = ilp_min_weight(hz, lz[i], timeout=timeout)
+        if capture_witness:
+            w, optimal, witness = ilp_min_weight(hz, lz[i], timeout=timeout,
+                                                  return_witness=True)
+        else:
+            w, optimal = ilp_min_weight(hz, lz[i], timeout=timeout)
+            witness = None
         logicals_checked += 1
         if w is not None:
+            if capture_witness and (x_witness is None or w < d_x):
+                x_witness = witness
             d_x = min(d_x, w)
             any_x_found = True
             if optimal:
@@ -288,15 +351,22 @@ def compute_distance_milp(
 
     elapsed = time.monotonic() - t_start
 
-    # If no feasible solution was found on either side, distance is unknown.
-    # A timeout proves nothing about small logicals, so return the vacuous
-    # upper bound d=n and no lower bound (see compute_distance_milp_symplectic).
+    # If no feasible solution was found on either side, no upper bound on d
+    # is known at all -- the solver never even found an incumbent, so nothing
+    # here may be reported as a distance or used to compute FOM. A timeout
+    # also proves no lower bound: "the solver would have found a small d
+    # quickly" is a heuristic, not a certificate, and no solver dual bound
+    # is surfaced by this module. ``rigorous_lower_bound`` is therefore
+    # always None here (the key is kept for schema stability). ``d`` is None
+    # here too, so no caller can mistake it for a distance or compute FOM.
     if not any_z_found and not any_x_found:
-        return n, {
-            "d_x": 0,
-            "d_z": 0,
+        details = {
+            "d_x": None,
+            "d_z": None,
             "k": k,
             "exact": False,
+            "weight": None,
+            "bound_kind": "none",
             "d_x_computed": True,
             "num_logicals_checked": logicals_checked,
             "logicals_optimal": logicals_optimal,
@@ -305,22 +375,23 @@ def compute_distance_milp(
             "time_s": elapsed,
             "timeout_per_logical": timeout_per_logical,
             "all_timeout": True,
-            "d_is_lower_bound": False,
+            "rigorous_lower_bound": None,
         }
+        if capture_witness:
+            details["witness"] = None
+        return None, details
 
     # Use the best feasible values found. Unsolved sides stay at n
     # (trivially valid upper bound).
     d = min(d_x, d_z)
-    # An early exit inside the X loop skips the remaining X logicals, whose
-    # minimum could be smaller; only a complete sweep certifies d.
-    if logicals_checked < 2 * k:
-        all_solved = False
 
-    return d, {
-        "d_x": d_x if any_x_found else 0,
-        "d_z": d_z if any_z_found else 0,
+    details = {
+        "d_x": d_x if any_x_found else None,
+        "d_z": d_z if any_z_found else None,
         "k": k,
-        "exact": all_solved,
+        # An early-stop break skips the remaining logicals, so the minimum
+        # is over a subset only: never exact unless every logical was solved.
+        "exact": all_solved and logicals_checked == 2 * k,
         "d_x_computed": True,
         "num_logicals_checked": logicals_checked,
         "logicals_optimal": logicals_optimal,
@@ -329,6 +400,16 @@ def compute_distance_milp(
         "time_s": elapsed,
         "timeout_per_logical": timeout_per_logical,
     }
+    if capture_witness:
+        # d == min(d_x, d_z); attribute the witness to whichever side
+        # actually achieved it (prefer Z on a tie, matching d = min(...)).
+        if any_z_found and d_z <= d:
+            details["witness"] = {"x": [0] * n, "z": z_witness.tolist()}
+        elif any_x_found:
+            details["witness"] = {"x": x_witness.tolist(), "z": [0] * n}
+        else:
+            details["witness"] = None
+    return d, details
 
 
 # ---------------------------------------------------------------------------
@@ -336,7 +417,8 @@ def compute_distance_milp(
 # ---------------------------------------------------------------------------
 
 
-def ilp_min_weight_symplectic(stabilizer_matrix, logical_op, timeout=30):
+def ilp_min_weight_symplectic(stabilizer_matrix, logical_op, timeout=30,
+                               return_witness=False):
     """Find minimum symplectic-weight Pauli in the coset logical_op + stabilizers.
 
     Uses the symplectic ILP of Landahl, Anderson, and Rice (arXiv:1108.5738,
@@ -369,10 +451,16 @@ def ilp_min_weight_symplectic(stabilizer_matrix, logical_op, timeout=30):
         stabilizer_matrix: (num_stabs, 2n) binary symplectic matrix.
         logical_op: (2n,) binary vector of a logical operator.
         timeout: solver time limit in seconds.
+        return_witness: if True, also return the winning (2n,) binary
+            symplectic operator vector [x|z] as a third tuple element.
+            Purely additive -- existing callers that unpack a 2-tuple are
+            unaffected since this defaults to False.
 
     Returns:
         (weight, optimal) tuple.  Returns (None, False) if no feasible
-        solution found.
+        solution found. When ``return_witness=True``, returns
+        (weight, optimal, witness) instead, with witness a (2n,) int
+        array (or None when infeasible).
     """
     num_stabs, two_n = stabilizer_matrix.shape
     n = two_n // 2
@@ -469,7 +557,12 @@ def ilp_min_weight_symplectic(stabilizer_matrix, logical_op, timeout=30):
 
     if result.x is not None:
         w = int(round(result.fun))
+        if return_witness:
+            witness = np.round(result.x[:2 * n]).astype(int)
+            return w, result.success, witness
         return w, result.success
+    if return_witness:
+        return None, False, None
     return None, False
 
 
@@ -480,7 +573,8 @@ def compute_distance_milp_symplectic(
     total_timeout: int = 120,
     early_stop: int | None = 4,
     verbose: bool = False,
-) -> tuple[int, dict]:
+    capture_witness: bool = False,
+) -> tuple[int | None, dict]:
     """Compute code distance via symplectic MILP for non-CSS codes.
 
     Unlike the CSS version which separates d_X and d_Z, this formulation
@@ -491,15 +585,23 @@ def compute_distance_milp_symplectic(
         code: A qubit stabilizer code, non-CSS (qldpc's ``QuditCode``).
         timeout_per_logical: Max seconds per individual ILP solve.
         total_timeout: Max total seconds for the entire computation.
-        early_stop: Stop immediately when d <= this value; the result is
-            then an upper bound with ``exact=False``. Pass ``None`` to
+        early_stop: Stop immediately when d <= this value. Pass ``None`` to
             disable early stopping and iterate over every logical (required
             when the goal is to certify an exact distance).
         verbose: Log progress.
+        capture_witness: if True, ``details["witness"]`` carries the
+            winning symplectic operator as ``{"x": [...], "z": [...]}``
+            (or None on a no-incumbent timeout). Purely additive -- when
+            False (the default) the returned dict is byte-identical to
+            before this parameter existed, so existing callers are
+            unaffected.
 
     Returns:
         (d, details) where d is the distance (or best upper bound on
-        timeout) and details dict.
+        timeout) and details dict. d is None when no distance is known: a
+        no-incumbent timeout (``details["all_timeout"]``) or a k=0 code,
+        whose distance is undefined (``details["bound_kind"] ==
+        "undefined_k0"``).
     """
     if timeout_per_logical <= 0:
         timeout_per_logical = float("inf")
@@ -509,8 +611,9 @@ def compute_distance_milp_symplectic(
     n = code.num_qudits
     k = code.dimension
     if k == 0:
-        return n, {"k": 0, "exact": True, "num_logicals_checked": 0,
-                    "total_logicals": 0, "time_s": 0.0}
+        return None, {"k": 0, "exact": False, "weight": None,
+                      "bound_kind": "undefined_k0", "num_logicals_checked": 0,
+                      "total_logicals": 0, "time_s": 0.0}
 
     # Get stabilizer matrix and logical operators
     # Use our own GF(2) computation for logicals -- qldpc's get_logical_ops()
@@ -527,6 +630,7 @@ def compute_distance_milp_symplectic(
     all_solved = True
     d_best = n
     any_found = False
+    best_witness = None  # (2n,) binary [x|z] vector, weight == d_best
 
     def _remaining():
         return max(0, total_timeout - (time.monotonic() - t_start))
@@ -537,10 +641,18 @@ def compute_distance_milp_symplectic(
             all_solved = False
             break
         timeout = min(timeout_per_logical, remaining)
-        w, optimal = ilp_min_weight_symplectic(stab_matrix, logicals[i],
-                                                timeout=timeout)
+        if capture_witness:
+            w, optimal, witness = ilp_min_weight_symplectic(
+                stab_matrix, logicals[i], timeout=timeout,
+                return_witness=True)
+        else:
+            w, optimal = ilp_min_weight_symplectic(stab_matrix, logicals[i],
+                                                    timeout=timeout)
+            witness = None
         logicals_checked += 1
         if w is not None:
+            if capture_witness and (best_witness is None or w < d_best):
+                best_witness = witness
             d_best = min(d_best, w)
             any_found = True
             if optimal:
@@ -562,20 +674,17 @@ def compute_distance_milp_symplectic(
 
     elapsed = time.monotonic() - t_start
 
-    # Every objective must be solved to optimality for d to be exact; an
-    # early stop leaves unchecked logicals whose minimum could be smaller.
-    if logicals_checked < num_logicals:
-        all_solved = False
-
     if not any_found:
-        # No logical was solved.  A timeout says nothing about whether small
-        # logicals exist (the solver may simply not have reached them), so no
-        # lower bound follows.  Report d = n (vacuous upper bound) so the
-        # standard ``milp_worked = d_milp < n`` check at call sites correctly
-        # rejects the result.
-        return n, {
+        # No logical was solved at all -- no upper bound on d is known, and
+        # a timeout proves no lower bound either (no solver dual bound is
+        # surfaced by this module), so ``rigorous_lower_bound`` is always
+        # None here (key kept for schema stability). ``d`` is None here too,
+        # so no caller can mistake it for a distance or compute FOM.
+        details = {
             "k": k,
             "exact": False,
+            "weight": None,
+            "bound_kind": "none",
             "num_logicals_checked": logicals_checked,
             "logicals_optimal": logicals_optimal,
             "logicals_incumbent": logicals_incumbent,
@@ -583,12 +692,17 @@ def compute_distance_milp_symplectic(
             "time_s": elapsed,
             "timeout_per_logical": timeout_per_logical,
             "all_timeout": True,
-            "d_is_lower_bound": False,
+            "rigorous_lower_bound": None,
         }
+        if capture_witness:
+            details["witness"] = None
+        return None, details
 
-    return d_best, {
+    details = {
         "k": k,
-        "exact": all_solved,
+        # An early-stop break skips the remaining logicals, so the minimum
+        # is over a subset only: never exact unless every logical was solved.
+        "exact": all_solved and logicals_checked == num_logicals,
         "num_logicals_checked": logicals_checked,
         "logicals_optimal": logicals_optimal,
         "logicals_incumbent": logicals_incumbent,
@@ -596,3 +710,9 @@ def compute_distance_milp_symplectic(
         "time_s": elapsed,
         "timeout_per_logical": timeout_per_logical,
     }
+    if capture_witness:
+        details["witness"] = {
+            "x": best_witness[:n].tolist(),
+            "z": best_witness[n:].tolist(),
+        }
+    return d_best, details

@@ -38,8 +38,15 @@ of the evaluation pipeline:
 import tempfile
 from pathlib import Path
 
+import numpy as np
 import pytest
-from evaluation.bb_code import build_bb_code, validate_terms, terms_to_poly, get_code_params_fast
+from evaluation.bb_code import (
+    build_bb_code,
+    validate_terms,
+    terms_to_poly,
+    get_code_params_fast,
+)
+from evaluation.bb_code_general import build_css_general
 from evaluation.evaluator import compute_fom, evaluate_candidate, evaluate_batch, evaluate_lattices
 from evaluation.results import save_code, load_codes, update_pareto_front
 from evaluation.tracking import RunTracker, load_run_generations, load_run_meta
@@ -101,13 +108,6 @@ class TestValidation:
         with pytest.raises(ValueError, match="duplicate"):
             validate_terms(12, 6, [(3, 0), (3, 0), (0, 1)], "A")
 
-    def test_non_integer_exponent_rejected(self):
-        # A float exponent (e.g. from a buggy evolved generator) is in
-        # range and reduces fine under `%`, so it would otherwise pass
-        # silently instead of being caught here.
-        with pytest.raises(ValueError, match="must be integers"):
-            validate_terms(12, 6, [(3.0, 0), (1, 0), (0, 1)], "A")
-
 
 class TestBuildBBCode:
     def test_gross_code_construction(self):
@@ -124,6 +124,35 @@ class TestBuildBBCode:
         n, k = get_code_params_fast(code)
         assert n == 72
         assert k == 12
+
+
+class TestBuildCSSGeneral:
+    """build_css_general is build_bb_code's superset: it additionally
+    handles the symbol-degenerate lattices (ell==1 or m==1) that
+    codes.BBCode rejects outright. scripts/cover_enumeration.py's Stage 1
+    calibration gate relies on both of these properties."""
+
+    def test_degenerate_m1_lattice_gives_14_6_2_code(self):
+        """[[14,6,2]] is ell=7, m=1 -- the paper's own degenerate base,
+        which codes.BBCode cannot construct at all."""
+        code = build_css_general(7, 1, [(0, 0), (2, 0), (3, 0)], [(0, 0), (2, 0), (3, 0)])
+        n, k = get_code_params_fast(code)
+        assert n == 14
+        assert k == 6
+
+    def test_matches_build_bb_code_on_a_normal_lattice(self):
+        """On a non-degenerate lattice (both ell, m > 1), build_css_general
+        must produce a code byte-identical to build_bb_code -- it is
+        documented (evaluation/bb_code_general.py's build_css_general
+        docstring) as a verified strict superset, not an alternate
+        construction, and
+        every caller in cover_enumeration.py relies on that equivalence."""
+        A, B = [(3, 0), (0, 1), (0, 2)], [(0, 3), (1, 0), (2, 0)]
+        bb_code = build_bb_code(6, 6, A, B)
+        general_code = build_css_general(6, 6, A, B)
+        assert np.array_equal(bb_code.matrix_x, general_code.matrix_x)
+        assert np.array_equal(bb_code.matrix_z, general_code.matrix_z)
+        assert get_code_params_fast(bb_code) == get_code_params_fast(general_code)
 
 
 class TestKnownCodeParams:

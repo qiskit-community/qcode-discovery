@@ -1,0 +1,85 @@
+{
+  "stage1_calibration_gate_passed": true,
+  "stage2_prellm_baseline": {
+    "n_external_bases": 9,
+    "max_h": 5,
+    "max_n": 360,
+    "all_covers": {
+      "label": "all",
+      "n_covers": 164,
+      "n_unresolved": 152,
+      "best_exact_fom": 12.0,
+      "best_exact_cover": {
+        "n": 144,
+        "k": 12,
+        "d": 12,
+        "canonical_digest": "a908c6e02267aaa0bf160ee067d28c43071123fdc7acb0a0fa2c03dedad60d67",
+        "evidence_source": "catalogue_manifest:css-a908c6e02267"
+      },
+      "best_upper_bound_fom": 60.08888888888889,
+      "global_fom_ceiling_raw_symplectic": 80.0,
+      "global_fom_ceiling_effective": 60.08888888888889
+    },
+    "connected_covers": {
+      "label": "connected",
+      "n_covers": 152,
+      "n_unresolved": 141,
+      "best_exact_fom": 12.0,
+      "best_exact_cover": {
+        "n": 144,
+        "k": 12,
+        "d": 12,
+        "canonical_digest": "a908c6e02267aaa0bf160ee067d28c43071123fdc7acb0a0fa2c03dedad60d67",
+        "evidence_source": "catalogue_manifest:css-a908c6e02267"
+      },
+      "best_upper_bound_fom": 60.08888888888889,
+      "global_fom_ceiling_raw_symplectic": 80.0,
+      "global_fom_ceiling_effective": 60.08888888888889
+    }
+  },
+  "stage3_ancestry_audit": {
+    "n_css_classes": 122,
+    "n_css_classes_core": 99,
+    "n_css_classes_extension": 23,
+    "n_covers_with_known_ancestor": 45,
+    "n_covers_with_known_ancestor_and_connected": 14,
+    "n_covers_with_only_novel_smaller_ancestor": 76,
+    "n_primitive": 1,
+    "n_covers_any_reduction": 121,
+    "n_connected_covers_any_reduction": 55,
+    "best_exact_fom_catalogue_all": {
+      "code_id": "css-a908c6e02267",
+      "n": 144,
+      "k": 12,
+      "exact_fom": 12.0
+    },
+    "best_exact_fom_catalogue_all_connected": {
+      "code_id": "css-a908c6e02267",
+      "n": 144,
+      "k": 12,
+      "exact_fom": 12.0
+    },
+    "best_exact_fom_catalogue_llm_discovered": {
+      "code_id": "css-dcc66c7f5558",
+      "n": 288,
+      "k": 24,
+      "exact_fom": 12.0
+    },
+    "best_exact_fom_catalogue_llm_discovered_connected": {
+      "code_id": "css-21bd11e4e48b",
+      "n": 288,
+      "k": 50,
+      "exact_fom": 11.11111111111111
+    }
+  },
+  "cover_exhaustion_vs_llm_discovery": {
+    "best_exact_fom_prellm_cover_exhaustion": 12.0,
+    "best_exact_fom_prellm_cover_exhaustion_connected": 12.0,
+    "best_exact_fom_catalogue_llm_discovered": 12.0,
+    "best_exact_fom_catalogue_llm_discovered_connected": 11.11111111111111,
+    "note": "Pure h-cover exhaustion of the 9 pre-project bases (arXiv:2308.07915) up to n<=360 certifies a best exact FOM of 12 (unfiltered), which TIES this project's best LLM-discovered exact FOM of 12 (unfiltered).",
+    "note_connected": "Pure h-cover exhaustion of the 9 pre-project bases (arXiv:2308.07915) up to n<=360 certifies a best exact FOM of 12 (connected-only), which EXCEEDS this project's best LLM-discovered exact FOM of 11.11 (connected-only).",
+    "resolution_caveat": "152/164 Stage 2 covers remain uncertified, with ceilings up to 80 raw (60.09 after any MILP incumbent tightening). The cover-exhaustion FOM above is the best CERTIFIED result found so far, not a proof of exhaustive optimality over the full search space."
+  },
+  "scope_note": "CSS BB only. All 1049 PBB classes in the catalogue are outside the h-cover construction (Theorem 3.1 of arXiv:2511.13560) and are not included in any count above."
+}

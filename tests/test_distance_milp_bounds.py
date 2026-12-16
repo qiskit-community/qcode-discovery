@@ -57,9 +57,9 @@ class TestTimeoutGivesNoLowerBound:
             code, timeout_per_logical=30, total_timeout=1e-9, early_stop=4
         )
         assert details["all_timeout"] is True
-        assert details["d_is_lower_bound"] is False
+        assert details["rigorous_lower_bound"] is None
         assert details["exact"] is False
-        assert d == code.num_qudits  # vacuous upper bound, not early_stop+1
+        assert d is None  # no incumbent at all, not early_stop+1 or a vacuous n
 
     def test_css_zero_budget(self):
         code = build_bb_code(6, 3, [(0, 0), (0, 1), (0, 2)], [(1, 0), (0, 0), (0, 1)])
@@ -67,9 +67,9 @@ class TestTimeoutGivesNoLowerBound:
             code, timeout_per_logical=30, total_timeout=1e-9, early_stop=4
         )
         assert details["all_timeout"] is True
-        assert details["d_is_lower_bound"] is False
+        assert details["rigorous_lower_bound"] is None
         assert details["exact"] is False
-        assert d == code.num_qudits
+        assert d is None
 
 
 class TestTimeoutAfterAttemptedObjective:
@@ -95,9 +95,9 @@ class TestTimeoutAfterAttemptedObjective:
         )
         assert len(calls) >= 1
         assert details["all_timeout"] is True
-        assert details["d_is_lower_bound"] is False
+        assert details["rigorous_lower_bound"] is None
         assert details["exact"] is False
-        assert d == code.num_qudits
+        assert d is None
 
     def test_symplectic_attempted_objective_gives_no_lower_bound(self, monkeypatch):
         code = _five_qubit_code_plus_free_qubit()
@@ -113,9 +113,9 @@ class TestTimeoutAfterAttemptedObjective:
         )
         assert len(calls) >= 1
         assert details["all_timeout"] is True
-        assert details["d_is_lower_bound"] is False
+        assert details["rigorous_lower_bound"] is None
         assert details["exact"] is False
-        assert d == code.num_qudits
+        assert d is None
 
 
 class TestCssXLoopEarlyStop:

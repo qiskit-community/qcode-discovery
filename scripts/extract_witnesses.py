@@ -11,8 +11,11 @@ This turns stochastic distance claims into verifiable proofs of d ≤ w.
 
 import sys
 import time
+from pathlib import Path
+
 import numpy as np
-sys.path.insert(0, "/root/qcode-discovery")
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from ldpc import BpOsdDecoder
 from evaluation.pbb_code import (

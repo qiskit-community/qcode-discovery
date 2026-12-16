@@ -58,32 +58,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from evaluation.bb_code import build_bb_code
 from evaluation.evaluator import compute_fom, DISTANCE_TRUST_RATIO
-
-
-# Decoder configurations for multi-decoder verification.
-# The global minimum across all configs gives the tightest upper bound.
-DECODER_CONFIGS = [
-    {
-        "name": "OSD_0/product_sum",
-        "kwargs": {"bp_method": "product_sum"},
-    },
-    {
-        "name": "OSD_CS10/product_sum",
-        "kwargs": {
-            "bp_method": "product_sum",
-            "osd_method": "osd_cs",
-            "osd_order": 10,
-        },
-    },
-    {
-        "name": "OSD_CS10/minimum_sum",
-        "kwargs": {
-            "bp_method": "minimum_sum",
-            "osd_method": "osd_cs",
-            "osd_order": 10,
-        },
-    },
-]
+from evaluation.distance_evidence import DECODER_CONFIGS
 
 
 def estimate_distance_with_config(code, num_trials: int, decoder_kwargs: dict) -> int:

@@ -1,0 +1,27 @@
+{
+  "schema_version": "pbb-lc-audit-v2",
+  "protocol_hash": "c089ac57b7632b3d2f4e26821fcee0df185eeabe94300981164eeffa970816ad",
+  "protocol_settings": {
+    "retry_limit": 3,
+    "lc_hadamard_css": "is_equivalently_css on the supplied build_pbb_code generators",
+    "lc_uniform_36_css": "verify_lc_bruteforce group_css_assignments over the 36 uniform per-block assignments",
+    "lc_nonuniform_is_hs_css": "verify_uniform_reduction_exact consistent (exact GF(2) solve)",
+    "lc_any": "Kleene OR of the three checks"
+  },
+  "expected_digest_count": 1049,
+  "actual_digest_count": 1049,
+  "expected_digest_set_sha256": "168dd910ed25914545843eb8ac71af0434b137a03f05b98022b8da4610a82923",
+  "actual_digest_set_sha256": "168dd910ed25914545843eb8ac71af0434b137a03f05b98022b8da4610a82923",
+  "missing_digests": [],
+  "extra_digests": [],
+  "digest_sets_match": true,
+  "rows_under_other_protocol": 0,
+  "lc_state_counts": {
+    "complete": 1049
+  },
+  "lc_conclusion_counts": {
+    "not_found_in_tested_families": 988,
+    "proved_css": 61
+  },
+  "coverage_caveat": "non-uniform {SH,HSH} patterns and mixed-macro-class per-qubit patterns are not exhaustively tested by any of the three checks"
+}

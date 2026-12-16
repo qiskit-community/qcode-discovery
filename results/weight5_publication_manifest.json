@@ -1408,9 +1408,9 @@
   "schema_version": 2,
   "software_artifacts": {
     "bb_constructor": {
-      "bytes": 4155,
+      "bytes": 3697,
       "path": "evaluation/bb_code.py",
-      "sha256": "07b47a77e230cca4720b82d325efa7d4790408b08b977f096de0bda68a13ed1a"
+      "sha256": "42ca66564844ef0d6b72652738fc055c1f597c8bf89d041c2740661fa1cbfbfa"
     },
     "component_certificate_generator": {
       "bytes": 24452,
@@ -1418,9 +1418,9 @@
       "sha256": "786db4c67a01f8254aaa1a1b88521862f65bebccee37b61183a078b0d86940c1"
     },
     "connectivity_audit": {
-      "bytes": 21050,
+      "bytes": 28177,
       "path": "evaluation/connectivity.py",
-      "sha256": "2bbf0900b1b80fc5fbaa93444c0637dc1cc65aa4660625fb504d3e30e1cd3150"
+      "sha256": "17f69c93b5182f1f2d10d3676f3aa967a023ab888fc6a157fedb4b9ba67c1818"
     },
     "css_low_weight_audit_generator": {
       "bytes": 35833,
@@ -1453,9 +1453,9 @@
       "sha256": "c27b3704acd046ab5e40ec5e077260b64645659ddc08e2a0af45815173c5a45b"
     },
     "pbb_constructor": {
-      "bytes": 10975,
+      "bytes": 10739,
       "path": "evaluation/pbb_code.py",
-      "sha256": "e51dd20131e61719da121e272bd8781beead6e4d26a56ba7f40f9b5c8e87e826"
+      "sha256": "f6c5e78cbc05fb51b5d0999e4f1518a8e2232253abb8027e9462cee0c987ca63"
     },
     "publication_catalogue_generator": {
       "bytes": 63780,
@@ -1468,9 +1468,9 @@
       "sha256": "c96ed9bfaec0b7b0279cce4b97d00d472e4b263b18b7f4ac89828f57c808b340"
     },
     "tanner_canonicalizer": {
-      "bytes": 16824,
+      "bytes": 18365,
       "path": "evaluation/tanner_equivalence.py",
-      "sha256": "9e989f0bf789378009301942a1a23a444cf70520e366de215359d3ac2e04e432"
+      "sha256": "1dcb49ea8b10ef00f38e28a77ef233dd21917ac16662356f332afd3dcc4d7595"
     }
   },
   "source_artifacts": {

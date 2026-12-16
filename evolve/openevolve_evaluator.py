@@ -222,7 +222,7 @@ def _log_code_jsonl(result: dict, run_name: str | None = None) -> None:
     import os
     import time
 
-    d = result.get("d", 0)
+    d = (result.get("d") or 0)
     if d <= 0:
         return
 
@@ -238,7 +238,7 @@ def _log_code_jsonl(result: dict, run_name: str | None = None) -> None:
         "n": result.get("n"),
         "k": result.get("k"),
         "d": d,
-        "fom": result.get("fom", 0.0),
+        "fom": (result.get("fom") or 0.0),
         "stage": result.get("stage", ""),
         "pattern_type": _classify_pattern(
             result.get("A_terms", []), result.get("B_terms", [])
@@ -521,7 +521,7 @@ def _run_evaluation(
 
     # Compute aggregate metrics using encoding rate (exact) and FOM (approximate)
     valid = [r for r in all_results if r.get("k", 0) > 0]
-    foms = [r.get("fom", 0.0) for r in valid if r.get("fom", 0.0) > 0]
+    foms = [(r.get("fom") or 0.0) for r in valid if (r.get("fom") or 0.0) > 0]
     encoding_rates = [r.get("encoding_rate", 0.0) for r in valid]
 
     best_fom = max(foms) if foms else 0.0
@@ -540,8 +540,8 @@ def _run_evaluation(
     # Find the best code for reporting
     best_code = None
     if all_results:
-        best_result = max(all_results, key=lambda r: r.get("fom", 0.0))
-        if best_result.get("fom", 0.0) > 0:
+        best_result = max(all_results, key=lambda r: (r.get("fom") or 0.0))
+        if (best_result.get("fom") or 0.0) > 0:
             best_code = best_result
 
     # Phase E1: stamp provenance onto every per-code result once, here.
@@ -677,7 +677,7 @@ def evaluate_stage2(program_path: str) -> dict:
 
     per_lattice_best: dict[tuple[int, int], float] = {}
     for r in metrics["all_results"]:
-        d_raw = r.get("d", 0)
+        d_raw = (r.get("d") or 0)
         k = r.get("k", 0)
         n = r.get("n", 0)
         if k <= 0 or n <= 0:
@@ -707,12 +707,12 @@ def evaluate_stage2(program_path: str) -> dict:
     artifacts = {}
     credible_codes = []
     for r in metrics["all_results"]:
-        d_val = r.get("d", 0)
+        d_val = (r.get("d") or 0)
         n_val = r.get("n", 0)
         if d_val > 0 and n_val > 0 and d_val <= TRUST_FULL * math.sqrt(n_val):
             credible_codes.append(r)
     if credible_codes:
-        bc = max(credible_codes, key=lambda r: r.get("fom", 0.0))
+        bc = max(credible_codes, key=lambda r: (r.get("fom") or 0.0))
         artifacts["best_code"] = (
             f"[[{bc['n']},{bc['k']},{bc['d']}]] FOM={bc['fom']:.2f} "
             f"at ({bc['ell']},{bc['m']})\n"
@@ -732,7 +732,7 @@ def evaluate_stage2(program_path: str) -> dict:
         artifacts["errors"] = "\n".join(metrics["errors"][:5])
 
     # Report top 5 codes by credible FOM (reusing list from above)
-    top5 = sorted(credible_codes, key=lambda r: r.get("fom", 0), reverse=True)[:5]
+    top5 = sorted(credible_codes, key=lambda r: (r.get("fom") or 0), reverse=True)[:5]
     if top5:
         top5_lines = []
         for r in top5:
@@ -743,10 +743,10 @@ def evaluate_stage2(program_path: str) -> dict:
         artifacts["top_codes"] = "\n".join(top5_lines)
 
     # Structural feedback for codes with d >= 4 (helps LLM reason about patterns)
-    d4_codes = [r for r in credible_codes if r.get("d", 0) >= 4]
+    d4_codes = [r for r in credible_codes if (r.get("d") or 0) >= 4]
     if d4_codes:
         struct_lines = []
-        for r in sorted(d4_codes, key=lambda r: r.get("fom", 0), reverse=True)[:3]:
+        for r in sorted(d4_codes, key=lambda r: (r.get("fom") or 0), reverse=True)[:3]:
             struct_lines.append(
                 f"  [[{r['n']},{r['k']},{r['d']}]] FOM={r['fom']:.1f}:\n"
                 f"    {_structural_feedback(r)}"
@@ -777,8 +777,8 @@ def evaluate_stage2(program_path: str) -> dict:
     # Save only codes with trusted distances (d in fully-trusted zone)
     credible_to_save = [
         r for r in metrics["all_results"]
-        if r.get("fom", 0) > 0
-        and r.get("d", 0) > 0
+        if (r.get("fom") or 0) > 0
+        and (r.get("d") or 0) > 0
         and r.get("n", 0) > 0
         and r["d"] <= TRUST_FULL * math.sqrt(r["n"])
     ]
@@ -801,7 +801,7 @@ def evaluate_stage2(program_path: str) -> dict:
     _write_metrics_jsonl(metrics)
 
     # MAP-Elites features from best credible code
-    best_credible_code = max(credible_codes, key=lambda r: r.get("fom", 0)) if credible_codes else None
+    best_credible_code = max(credible_codes, key=lambda r: (r.get("fom") or 0)) if credible_codes else None
     if best_credible_code:
         s2_tc = _count_terms(best_credible_code["A_terms"], best_credible_code["B_terms"])
         s2_pattern = _classify_pattern(best_credible_code["A_terms"], best_credible_code["B_terms"])
@@ -994,8 +994,8 @@ def evaluate_stage2_milp(program_path: str) -> dict:
     # This sends a clear signal: d≤4 codes are worthless.
     per_lattice_best: dict[tuple[int, int], float] = {}
     for r in all_results:
-        d = r.get("d", 0)
-        fom = r.get("fom", 0.0)
+        d = (r.get("d") or 0)
+        fom = (r.get("fom") or 0.0)
         k = r.get("k", 0)
         if k <= 0:
             continue
@@ -1010,7 +1010,7 @@ def evaluate_stage2_milp(program_path: str) -> dict:
 
     # Aggregate metrics
     valid = [r for r in all_results if r.get("k", 0) > 0]
-    foms = [r.get("fom", 0.0) for r in valid if r.get("fom", 0.0) > 0]
+    foms = [(r.get("fom") or 0.0) for r in valid if (r.get("fom") or 0.0) > 0]
     best_fom = max(foms) if foms else 0.0
     mean_fom = sum(foms) / len(foms) if foms else 0.0
     high_k_codes = [r for r in valid if r.get("k", 0) >= 8]
@@ -1030,10 +1030,11 @@ def evaluate_stage2_milp(program_path: str) -> dict:
             return "exact"
         elif stage == "milp_incumbent":
             return "d\u2264" + str(r["d"])
-        elif stage == "milp_promising_timeout":
-            return "timeout"
+        elif stage == "milp_unresolved_timeout":
+            # A timeout proves no lower bound, so never print "d>...".
+            return "unresolved"
         elif stage in ("milp_low_d", "symplectic_low_d"):
-            return "exact" if r.get("d", 0) <= 2 else f"d\u2264{r['d']}"
+            return "exact" if (r.get("d") or 0) <= 2 else f"d\u2264{r['d']}"
         return ""
 
     # Reference codes for perturbation gradient analysis
@@ -1071,7 +1072,7 @@ def evaluate_stage2_milp(program_path: str) -> dict:
     # Codes with d reported (MILP-verified)
     codes_with_d = [
         r for r in all_results
-        if r.get("d", 0) > 0 and r.get("fom", 0) > 0
+        if (r.get("d") or 0) > 0 and (r.get("fom") or 0) > 0
     ]
 
     # Best code
@@ -1093,8 +1094,8 @@ def evaluate_stage2_milp(program_path: str) -> dict:
         artifacts["errors"] = "\n".join(errors[:5])
 
     # Top codes with d ≥ MIN_RELEVANT_D (the useful ones)
-    relevant_codes = [r for r in codes_with_d if r.get("d", 0) >= MIN_RELEVANT_D]
-    top5 = sorted(relevant_codes, key=lambda r: r.get("fom", 0), reverse=True)[:5]
+    relevant_codes = [r for r in codes_with_d if (r.get("d") or 0) >= MIN_RELEVANT_D]
+    top5 = sorted(relevant_codes, key=lambda r: (r.get("fom") or 0), reverse=True)[:5]
     if top5:
         top5_lines = []
         for r in top5:
@@ -1107,10 +1108,10 @@ def evaluate_stage2_milp(program_path: str) -> dict:
         artifacts["top_codes"] = "Top codes with d>=" + str(MIN_RELEVANT_D) + ":\n" + "\n".join(top5_lines)
 
     # Low-d summary (to teach the LLM what's bad)
-    low_d_count = sum(1 for r in codes_with_d if r.get("d", 0) < MIN_RELEVANT_D)
+    low_d_count = sum(1 for r in codes_with_d if (r.get("d") or 0) < MIN_RELEVANT_D)
     if low_d_count > 0:
         max_k_low_d = max(
-            (r.get("k", 0) for r in codes_with_d if r.get("d", 0) < MIN_RELEVANT_D),
+            (r.get("k", 0) for r in codes_with_d if (r.get("d") or 0) < MIN_RELEVANT_D),
             default=0,
         )
         artifacts["low_d_warning"] = (
@@ -1182,7 +1183,7 @@ def evaluate_stage2_milp(program_path: str) -> dict:
     # Also save to discovered_codes.json and pareto_front.json for compat.
     to_save = [
         r for r in all_results
-        if r.get("fom", 0) > gates.save_fom_threshold_css() and r.get("d", 0) > 0
+        if (r.get("fom") or 0) > gates.save_fom_threshold_css() and (r.get("d") or 0) > 0
     ]
     if to_save:
         best_to_save = max(to_save, key=lambda r: r["fom"])
@@ -1210,8 +1211,8 @@ def evaluate_stage2_milp(program_path: str) -> dict:
 
     # MAP-Elites features from best MILP-verified code
     milp_best = max(
-        (r for r in all_results if r.get("d", 0) > 0),
-        key=lambda r: r.get("fom", 0), default=None,
+        (r for r in all_results if (r.get("d") or 0) > 0),
+        key=lambda r: (r.get("fom") or 0), default=None,
     )
     if milp_best:
         milp_tc = _count_terms(milp_best["A_terms"], milp_best["B_terms"])
@@ -1263,7 +1264,7 @@ def _write_metrics_jsonl(metrics: dict) -> None:
     # Build per-lattice best FOM for detailed tracking
     per_lattice: dict[tuple[int, int], float] = {}
     for r in metrics.get("all_results", []):
-        d_raw = r.get("d", 0)
+        d_raw = (r.get("d") or 0)
         k = r.get("k", 0)
         n = r.get("n", 0)
         if k > 0 and n > 0 and d_raw > 0:

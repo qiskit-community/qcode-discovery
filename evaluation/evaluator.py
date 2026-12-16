@@ -369,7 +369,7 @@ def evaluate_candidate_milp(
     logical objective was solved to proven optimality; check
     ``result["d_is_exact"]`` (equivalently ``milp_details["exact"]``), not
     the ``stage`` name, to tell an exact result from an upper bound. A
-    timeout with no incumbent at all (``stage=="milp_promising_timeout"``)
+    timeout with no incumbent at all (``stage=="milp_unresolved_timeout"``)
     yields no distance whatsoever -- see the all-timeout branch below.
 
     Args:
@@ -429,22 +429,19 @@ def evaluate_candidate_milp(
 
     if details.get("all_timeout"):
         # No feasible solution at all -- solver couldn't even find an
-        # incumbent.  A timeout certifies neither an upper nor a lower
-        # bound on d; it is not even weak evidence that d > early_stop,
-        # since a timeout can happen for reasons unrelated to distance
-        # (e.g. a hard search landscape).  The value below is a search
-        # scheduling hint only -- how long this candidate resisted a quick
-        # refutation, used to prioritize follow-up, not a bound on d -- and
-        # is recorded under a name that downstream certification code must
-        # not treat as proof.  Don't report phantom FOM; it would inflate
-        # combined_score with fictitious values.
-        result["d"] = 0
-        result["distance_screening_threshold"] = milp_early_stop
+        # incumbent.  We have NO upper bound and report no lower bound
+        # either (a timeout alone never yields a bound): the
+        # low-level ``rigorous_lower_bound`` in ``details`` is always None
+        # on a timeout. d and fom are None, not 0, so no caller can store
+        # them as a distance or an FOM.
+        result["d"] = None
         result["d_is_exact"] = False
         result["distance_trusted"] = False
-        result["fom"] = 0.0
-        result["score"] = 0.01  # Tiny positive: scheduling hint, not a bound on d
-        result["stage"] = "milp_promising_timeout"
+        result["fom"] = None
+        # Search-ranking heuristic only, not a distance claim: keeps the
+        # candidate slightly above rejected ones so evolution can revisit it.
+        result["score"] = 0.01
+        result["stage"] = "milp_unresolved_timeout"
     else:
         result["d"] = d
         result["d_is_exact"] = details["exact"]
@@ -484,7 +481,14 @@ def evaluate_batch_milp(
     for A_terms, B_terms in candidates:
         result = evaluate_candidate_milp(ell, m, A_terms, B_terms, **kwargs)
         results.append(result)
-        if result["score"] > 0:
+        if result["d"] is None:
+            # A no-incumbent timeout keeps score 0.01 but has no d or FOM.
+            logger.info(
+                "MILP [[%d, %d, ?]] unresolved (stage=%s, %.1fs)",
+                result["n"], result["k"], result["stage"],
+                result.get("milp_details", {}).get("time_s", 0),
+            )
+        elif result["score"] > 0:
             logger.info(
                 "MILP [[%d, %d, %d]] FOM=%.2f (stage=%s, %.1fs)",
                 result["n"], result["k"], result["d"],
@@ -537,8 +541,19 @@ def evaluate_batch_milp_parallel(
         "Parallel k-screening: %d tasks across %d workers",
         len(tasks), max_workers,
     )
-    with ProcessPoolExecutor(max_workers=max_workers) as pool:
-        results = list(pool.map(_milp_worker, worker_args, chunksize=200))
+    try:
+        with ProcessPoolExecutor(max_workers=max_workers) as pool:
+            results = list(pool.map(_milp_worker, worker_args, chunksize=200))
+    except OSError as exc:
+        # ProcessPoolExecutor allocates multiprocessing semaphores even before
+        # submitting work. Constrained CI/macOS hosts can exhaust that finite
+        # resource (errno 28); preserve correctness with a deterministic
+        # sequential fallback rather than failing the screening run.
+        logger.warning(
+            "Parallel k-screening unavailable (%s); falling back to sequential evaluation",
+            exc,
+        )
+        results = [_milp_worker(args) for args in worker_args]
 
     n_valid = sum(1 for r in results if r.get("k", 0) > 0)
     logger.info(
@@ -592,7 +607,8 @@ def _load_milp_cache(path: str | None) -> dict[tuple, dict]:
                 r = json.loads(line)
             except json.JSONDecodeError:
                 continue  # Skip corrupted lines, don't abort
-            if r.get("d", 0) <= 0:
+            # ``or 0``: a no-incumbent timeout stores "d": null.
+            if (r.get("d") or 0) <= 0:
                 continue
             key = _milp_cache_key(r["ell"], r["m"], r["A_terms"], r["B_terms"])
             existing = cache.get(key)
@@ -603,7 +619,7 @@ def _load_milp_cache(path: str | None) -> dict[tuple, dict]:
                 cache[key] = r
             elif not r.get("d_is_exact") and existing.get("d_is_exact"):
                 pass  # Keep the exact result
-            elif r.get("d", 0) < existing.get("d", 0):
+            elif r["d"] < existing["d"]:
                 # Same exactness: lower d is tighter (better upper bound)
                 cache[key] = r
     except OSError as e:
@@ -732,7 +748,9 @@ def evaluate_milp_parallel(
             results.append(result)
 
             # Incremental save: append to JSONL immediately
-            if save_file and result.get("d", 0) > 0:
+            # ``or 0``: d is None on a no-incumbent MILP timeout.
+            d = result.get("d") or 0
+            if save_file and d > 0:
                 result["_saved_at"] = _time.time()
                 try:
                     with open(save_file, "a") as f:
@@ -741,13 +759,12 @@ def evaluate_milp_parallel(
                     pass  # Don't fail evaluation over persistence
 
             # Log progress
-            d = result.get("d", 0)
             if d > 0:
                 logger.info(
                     "MILP [%d/%d] [[%d,%d,%d]] FOM=%.2f (%s, %.1fs)",
                     len(results) - len(cached_results), len(uncached_tasks),
                     result["n"], result["k"], d,
-                    result.get("fom", 0), result.get("stage", "?"),
+                    result.get("fom") or 0, result.get("stage", "?"),
                     result.get("milp_details", {}).get("time_s", 0),
                 )
 

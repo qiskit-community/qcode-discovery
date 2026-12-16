@@ -221,7 +221,8 @@ def verify_code(spec, timeout_per_logical=300, total_timeout=7200):
 
     if k == 0:
         print("  k=0 -- skip")
-        return {"n": n, "k": 0, "d": n, "fom": 0, "exact": True}
+        return {"n": n, "k": 0, "d": None, "fom": None, "exact": False,
+                "timed_out": False, "time_s": 0.0}
 
     t0 = time.perf_counter()
     d, details = compute_distance_milp(
@@ -233,12 +234,32 @@ def verify_code(spec, timeout_per_logical=300, total_timeout=7200):
     )
     elapsed = time.perf_counter() - t0
 
-    fom = k * d * d / n if n > 0 else 0
-    exact_str = "EXACT" if details.get("exact") else f"d<={d}"
+    timed_out = details.get("all_timeout", False)
     opt = details.get("logicals_optimal", "?")
     inc = details.get("logicals_incumbent", "?")
     total_log = details.get("total_logicals", "?")
 
+    if timed_out:
+        # No incumbent found at all: no distance, no FOM, and (a timeout
+        # proves no lower bound) no lower bound. main() skips timed_out rows
+        # before it formats d or fom.
+        print(f"\n  RESULT: [[{n},{k}]] no incumbent found (no bound)")
+        print(f"  Time: {elapsed:.0f}s")
+        print(f"  >>> NO BOUND: MILP timed out before finding any feasible logical")
+        return {
+            "ell": ell, "m": m, "n": n, "k": k, "d": None,
+            "fom": None, "exact": False,
+            "timed_out": True, "rigorous_lower_bound": None,
+            "d_x": None, "d_z": None,
+            "logicals_optimal": opt, "logicals_incumbent": inc,
+            "total_logicals": total_log,
+            "time_s": elapsed,
+            "A_terms": A, "B_terms": B,
+            "d_ub_evolution": spec["d_ub"],
+        }
+
+    fom = k * d * d / n if n > 0 else 0
+    exact_str = "EXACT" if details.get("exact") else f"d<={d}"
     print(f"\n  RESULT: [[{n},{k},{d}]] FOM={fom:.1f} ({exact_str})")
     print(f"  d_X={details.get('d_x','?')} d_Z={details.get('d_z','?')}")
     print(f"  Logicals: {opt} optimal + {inc} incumbent / {total_log} total")
@@ -300,6 +321,11 @@ def main():
             idx = r.pop("_idx")
             results[idx] = r
             spec = CODES_TO_VERIFY[idx]
+            if r.get("d") is None:
+                print(f"\n  DONE [{idx+1}/{len(CODES_TO_VERIFY)}]: "
+                      f"[[{r['n']},{r['k']},?]] NO BOUND [{r['time_s']:.0f}s]")
+                sys.stdout.flush()
+                continue
             exact_str = "exact" if r["exact"] else f"d<={r['d']}"
             print(f"\n  DONE [{idx+1}/{len(CODES_TO_VERIFY)}]: "
                   f"[[{r['n']},{r['k']},{r['d']}]] FOM={r['fom']:.1f} ({exact_str}) "
@@ -311,6 +337,10 @@ def main():
     print("SUMMARY")
     print(f"{'='*60}")
     for spec, r in zip(CODES_TO_VERIFY, results):
+        if r.get("d") is None:
+            print(f"  [[{r['n']},{r['k']},?]] NO BOUND (MILP timed out)  "
+                  f"[{r['time_s']:.0f}s]")
+            continue
         exact_str = "exact" if r["exact"] else f"d<={r['d']}"
         delta = ""
         if r["d"] < spec["d_ub"]:
@@ -320,7 +350,7 @@ def main():
         print(f"  [[{r['n']},{r['k']},{r['d']}]] FOM={r['fom']:.1f} ({exact_str}){delta}  [{r['time_s']:.0f}s]")
 
     # Codes that beat FOM=12.0 after verification
-    beats_baseline = [r for r in results if r["fom"] > 12.0]
+    beats_baseline = [r for r in results if r["fom"] is not None and r["fom"] > 12.0]
     if beats_baseline:
         print(f"\n  *** {len(beats_baseline)} codes beat FOM=12.0 baseline! ***")
         for r in sorted(beats_baseline, key=lambda x: -x["fom"]):

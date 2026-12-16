@@ -108,6 +108,10 @@ Public API
     Stable SHA-256 serialization of ``canonical_hash_noncss``.
 ``are_permutation_equivalent_noncss(code_a, code_b)``
     Boolean wrapper around ``canonical_hash_noncss``.
+``legacy_bliss_hash_noncss(code)``
+    Read-only-provenance 16-char legacy hash namespace (edges only, no
+    colors); do not use for new dedup/resume/join keys -- see
+    ``results/legacy_hash_compat.json``.
 
 Dependency note
 ---------------
@@ -417,3 +421,28 @@ def are_permutation_equivalent_noncss(code_a, code_b) -> bool:
     """Return True iff ``code_a`` and ``code_b`` are stabilizer
     permutation-equivalent under the non-CSS coloring."""
     return canonical_hash_noncss(code_a) == canonical_hash_noncss(code_b)
+
+
+def legacy_bliss_hash_noncss(code) -> str:
+    """Legacy 16-char BLISS hash: ``sha256(str(canonical_edges)).hexdigest()[:16]``.
+
+    This is the exact edges-only, color-dropping hash historically computed
+    by the (formerly duplicated) ``bliss_canonical_hash()`` in
+    ``scripts/verify_publication.py`` and ``scripts/verify_from_scratch.py``,
+    which are now thin wrappers around this function. Preserved **read-only**
+    for provenance: it reproduces persisted ``bliss_hash`` values in existing
+    result files going forward, but must never be used for new dedup/resume/
+    join keys -- use :func:`canonical_digest_noncss` (64-char, colors+edges)
+    for those instead.
+
+    191 of the 368 published ``bliss_hash`` values in
+    ``results/campaign7_publication_merged.jsonl`` were computed by an even
+    older, pre-tying-edge version of this hash and will never match this
+    function's output; ``results/legacy_hash_compat.json`` documents the
+    mapping from those persisted values to a fresh :func:`canonical_digest_noncss`.
+    """
+    g, colors = build_colored_tanner_graph_noncss(code)
+    canon_perm = g.canonical_permutation(color=colors)
+    g_canon = g.permute_vertices(canon_perm)
+    canon_edges = tuple(sorted(g_canon.get_edgelist()))
+    return hashlib.sha256(str(canon_edges).encode()).hexdigest()[:16]

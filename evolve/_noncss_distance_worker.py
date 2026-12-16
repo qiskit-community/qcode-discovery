@@ -107,7 +107,10 @@ def distance_worker(task: tuple) -> dict:
             verbose=False,
         )
         milp_exact = details.get("exact", False)
-        milp_worked = d_milp < n  # True only when a real solution was found
+        # d_milp is None on a no-incumbent timeout or k=0 (no distance, no
+        # bound), so it must never reach min(d_milp, d_bp) below.
+        milp_worked = ((not details.get("all_timeout", False))
+                       and d_milp is not None and d_milp < n)
     except Exception:
         d_milp = n
         milp_exact = False

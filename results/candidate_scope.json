@@ -1,0 +1,75 @@
+{
+  "schema_version": "candidate-scope-v1",
+  "sources": {
+    "pbb": [
+      {
+        "path": "results/evolution/campaign7d/all_codes_noncss.jsonl",
+        "sha256": "197d1948844b13199e5234fd3a760c212f7d16fee7cbf63e483a0505db47e149"
+      },
+      {
+        "path": "results/evolution/campaign7e/all_codes_noncss.jsonl",
+        "sha256": "b34208437356b64404f0341e4bf458a075c1c8cbd1637ac5c170167b8bbfe54d"
+      }
+    ],
+    "css": [
+      {
+        "path": "results/evolution_ansatz_campaign4/all_codes.jsonl",
+        "sha256": "0768c41ab3d873b825eb218ac27df9359045f74cfa79889b87c2f5c9ff14bb9d"
+      },
+      {
+        "path": "results/campaign4_milp_verified.jsonl",
+        "sha256": "763f0e57f313b6d54dd2232a2c7e5bb3de08bb5f1e8757844715fc41b90408d9"
+      },
+      {
+        "path": "results/campaign4_reverified.jsonl",
+        "sha256": "f56e5eb864a0e947186f08a6674d07a27c4b69bdca2969a18583cc42ee823b4a"
+      }
+    ]
+  },
+  "core": {
+    "pbb": {
+      "path": "results/pbb_label_map_v1.json",
+      "sha256": "47ffa80ad5cf07fdd7b1f9ce63606ce128b054ef301aecd5811ccb521897dc26",
+      "count": 368
+    },
+    "css": {
+      "path": "results/css_label_map_v1.json",
+      "sha256": "92ac6599f9ad052fba6ac889f6c957b30d8b75d2180c6de7511121d55c061f3b",
+      "count": 99
+    }
+  },
+  "funnel": {
+    "pbb": {
+      "raw": 47919,
+      "tuple_dedup": 6248,
+      "commutativity_survivors": 6248,
+      "digest_dedup": 4707
+    },
+    "css": {
+      "raw": 14266,
+      "tuple_dedup": 1191,
+      "commutativity_survivors": 1191,
+      "digest_dedup": 745
+    }
+  },
+  "absent_core": {
+    "pbb": 4655,
+    "css": 680
+  },
+  "ceiling_connected": {
+    "pbb": {
+      "total": 681,
+      "u_ge_5": 674,
+      "u_eq_4": 7
+    },
+    "css": {
+      "total": 23
+    }
+  },
+  "css_routing": {
+    "promotions": 20,
+    "ws0_candidates": 3
+  },
+  "candidate_pool_size": 684,
+  "recoverability_limitation": "Raw source rows do not persist explicit logical-operator witnesses; every accepted weight in this pipeline's outputs is either (a) an aggregate historical upper bound U with no persisted witness (candidate_pool.jsonl entries, verified downstream by WS0), or (b) a freshly regenerated and independently validated witness (preverified_css_promotions.jsonl)."
+}

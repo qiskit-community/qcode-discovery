@@ -60,6 +60,11 @@ Usage::
     # With W&B tracking
     uv run python evolve/run_evolution.py \\
         --model anthropic/claude-sonnet-4-5-20250514 --iterations 100 --wandb
+
+    # Seeded with the screened h-cover classes (CSS only; run
+    # scripts/generate_cover_seeds.py first to build evolve/cover_seeds.json)
+    uv run python evolve/run_evolution.py \\
+        --model anthropic/claude-sonnet-4-5-20250514 --iterations 100 --cover-seeds
 """
 
 from __future__ import annotations
@@ -87,6 +92,138 @@ DEFAULT_CONFIG = str(Path(__file__).parent / "config.yaml")
 DEFAULT_CONFIG_NONCSS = str(Path(__file__).parent / "config_noncss.yaml")
 EVOLUTION_BASE = str(Path(PROJECT_ROOT) / "results" / "evolution")
 METRICS_FILE = str(Path(PROJECT_ROOT) / "results" / "evolution_metrics.jsonl")
+COVER_SEEDS_JSON = str(Path(__file__).parent / "cover_seeds.json")
+
+# Unique to a cover-seeded file -- used both to generate the trailer and
+# to detect (and refuse) patching a file that already carries one.
+_COVER_SEED_MARKER = "_COVER_SEED_CODES = "
+
+
+def _validate_css_seed_shape(seed_path: str) -> None:
+    """Load ``seed_path`` and confirm its ``generate_candidates(ell, m)``
+    returns a list of 2-tuples (A_terms, B_terms) -- the CSS shape
+    ``--cover-seeds`` assumes.
+
+    Catches e.g. ``--seed evolve/seed_solution_noncss.py`` (which returns
+    4-tuples) up front with a clear message, instead of a late
+    ``ValueError: too many values to unpack`` from inside the generated
+    wrapper once an actual evolutionary run is already underway.
+    """
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("_cover_seed_shape_check", seed_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    if not hasattr(module, "generate_candidates"):
+        raise ValueError(f"{seed_path} has no generate_candidates function.")
+    sample = module.generate_candidates(6, 6)
+    if not isinstance(sample, list):
+        raise ValueError(
+            f"{seed_path}'s generate_candidates(6, 6) returned "
+            f"{type(sample).__name__}, not a list -- not a CSS seed file."
+        )
+    for item in sample:
+        if len(item) != 2:
+            raise ValueError(
+                f"{seed_path}'s generate_candidates returns {len(item)}-tuples, "
+                "not CSS (A_terms, B_terms) 2-tuples -- --cover-seeds only "
+                "supports CSS seed files (e.g. a non-CSS PBB seed like "
+                "seed_solution_noncss.py returns 4-tuples and is rejected here)."
+            )
+
+
+def _patch_file_append(source_path: str, trailer: str, out_path: str) -> None:
+    """Write a copy of ``source_path`` with ``trailer`` appended, at
+    ``out_path``. Shared by ``--cover-seeds`` (below) and ``--milp``
+    (further down in ``main()``) -- both patch a copy of a tracked file
+    rather than editing it in place, so OpenEvolve/the evaluator loads
+    the patched copy while the tracked source stays untouched.
+    """
+    source = Path(source_path).read_text()
+    Path(out_path).write_text(source + trailer)
+
+
+def _write_cover_seeded_program(seed_path: str, cover_seeds: list[dict], out_path: str) -> None:
+    """Write a copy of ``seed_path`` with the screened h-cover classes
+    seeded ahead of the base strategy's own candidates.
+
+    OpenEvolve loads the evolved program via
+    ``importlib.util.spec_from_file_location`` from a renamed temp file
+    on every mutation (not relative to this repo), so the cover classes
+    must be embedded as a Python literal in the file itself -- the same
+    reason KNOWN_CODES/REFERENCE_CODES are literals rather than a
+    sibling-file read.
+
+    Survival, not a guarantee: the trailer is appended outside the
+    EVOLVE-BLOCK markers, but OpenEvolve's diff-mutation pipeline
+    (``apply_diff``/``apply_diff_blocks`` in openevolve/iteration.py)
+    diffs the *whole* file -- ``parse_evolve_blocks`` exists but has no
+    caller in that path, so a diff can still touch text outside the
+    markers. Two independent defenses, not "non-removable":
+      1. Cover seeds are placed FIRST in the returned list (not
+         appended after the base strategy's output), so they survive
+         evaluate_batch's/evaluate_batch_milp's per-lattice candidate
+         cap, which truncates from the END of the list.
+      2. If an LLM diff deletes the rebinding of
+         ``_generate_candidates_base_for_cover_seeds`` (the only other
+         way to lose the safety net short of deleting this whole
+         trailer), the generated wrapper looks it up via
+         ``globals().get(...)`` rather than referencing the name
+         directly, falling back to cover-seeds-only output for that
+         lattice instead of crashing every evaluation for that mutant.
+    An actual exception raised *from inside* the base strategy itself
+    (an LLM-introduced bug, not safety-net removal) is NOT swallowed by
+    either defense -- it still propagates to the evaluator's existing
+    per-lattice error reporting, unchanged from before this wrapper
+    existed.
+    """
+    cover_literal = json.dumps(
+        [[s["ell"], s["m"], s["A_terms"], s["B_terms"]] for s in cover_seeds]
+    )
+    trailer = (
+        "\n\n"
+        "# --- --cover-seeds: h-cover classes seeded ahead of the base strategy ---\n"
+        "# Appended by run_evolution.py from evolve/cover_seeds.json (see\n"
+        "# scripts/generate_cover_seeds.py for how that screen was built, and\n"
+        "# _write_cover_seeded_program's docstring in run_evolution.py for why\n"
+        "# this is placed first and what happens if an LLM mutation removes it).\n"
+        f"{_COVER_SEED_MARKER}{cover_literal}\n"
+        "_generate_candidates_base_for_cover_seeds = generate_candidates\n"
+        "\n"
+        "\n"
+        "def generate_candidates(ell, m):\n"
+        "    def _key(a, b):\n"
+        "        return (tuple(sorted(map(tuple, a))), tuple(sorted(map(tuple, b))))\n"
+        "\n"
+        "    candidates = []\n"
+        "    seen = set()\n"
+        "    for seed_ell, seed_m, a_terms, b_terms in _COVER_SEED_CODES:\n"
+        "        if (seed_ell, seed_m) != (ell, m):\n"
+        "            continue\n"
+        "        key = _key(a_terms, b_terms)\n"
+        "        if key not in seen:\n"
+        "            seen.add(key)\n"
+        "            candidates.append((list(a_terms), list(b_terms)))\n"
+        "    _base_fn = globals().get('_generate_candidates_base_for_cover_seeds')\n"
+        "    base_candidates = _base_fn(ell, m) if _base_fn is not None else []\n"
+        "    for a_terms, b_terms in base_candidates:\n"
+        "        key = _key(a_terms, b_terms)\n"
+        "        if key not in seen:\n"
+        "            seen.add(key)\n"
+        "            candidates.append((list(a_terms), list(b_terms)))\n"
+        "    return candidates\n"
+    )
+    source = Path(seed_path).read_text()
+    if _COVER_SEED_MARKER in source:
+        raise ValueError(
+            f"{seed_path} is already cover-seeded (contains {_COVER_SEED_MARKER!r}) "
+            "-- refusing to patch it again, which would make the generated "
+            "wrapper call itself recursively. Pass the original, un-patched "
+            "seed file via --seed instead (e.g. evolve/seed_solution.py, not "
+            "a prior run's _seed_with_cover_seeds.py)."
+        )
+    _validate_css_seed_shape(seed_path)
+    _patch_file_append(seed_path, trailer, out_path)
 
 
 def _resolve_api_base(args) -> str:
@@ -384,6 +521,14 @@ def main():
              "or evolve/seed_solution_milp.py when --milp is set, "
              "or evolve/seed_solution_noncss.py when --noncss is set).",
     )
+    # --- Cover-exhaustion seeding (CSS only) ---
+    parser.add_argument(
+        "--cover-seeds", action="store_true",
+        help="Seed the screened h-cover classes from evolve/cover_seeds.json "
+             "(built by scripts/generate_cover_seeds.py from the cover-enumeration "
+             "ablation) ahead of the base strategy's candidates on their lattices. "
+             "CSS only -- errors if combined with --noncss.",
+    )
     # --- Explicit evaluator override (Phase A1, weight-5 campaigns) ---
     parser.add_argument(
         "--evaluator", type=str, default=None,
@@ -448,6 +593,67 @@ def main():
         print(f"Error: seed solution not found: {seed_path}")
         sys.exit(1)
 
+    # --cover-seeds: patch a copy of the seed file that seeds the
+    # screened h-cover classes (evolve/cover_seeds.json, built by
+    # scripts/generate_cover_seeds.py) ahead of the base strategy's own
+    # candidates, the same way _safety_net_codes already guarantees
+    # k>0 fallback codes (see _write_cover_seeded_program's docstring
+    # for exactly what survival guarantee this does and doesn't give).
+    # Patching a copy -- rather than editing the seed file in place --
+    # follows the same approach --milp uses below to add
+    # evaluate_stage2_milp without touching the tracked seed file.
+    original_seed_path = seed_path
+    if args.cover_seeds:
+        if args.noncss:
+            print("Error: --cover-seeds only applies to CSS BB codes (not --noncss).")
+            sys.exit(1)
+        if args.milp:
+            # Not a hard error: --milp's lattice set (STAGE2_LATTICES_MILP)
+            # drops (16,9)/(18,8) that --cover-seeds' own eligibility
+            # filter (STAGE1_LATTICES | STAGE2_LATTICES) does not, so a
+            # future cover_seeds.json regeneration could add a seed at
+            # one of those two lattices that --milp then silently never
+            # evaluates. No seed sits there today (checked below).
+            from evolve.openevolve_evaluator import STAGE2_LATTICES, STAGE2_LATTICES_MILP
+            milp_dropped_lattices = set(STAGE2_LATTICES) - set(STAGE2_LATTICES_MILP)
+            print(
+                f"Warning: --milp evaluates {len(STAGE2_LATTICES_MILP)} lattices, "
+                f"dropping {sorted(milp_dropped_lattices)} relative to --cover-seeds' "
+                "own eligible-lattice set. Any cover seed at those lattices would "
+                "silently never be evaluated under --milp."
+            )
+        cover_seeds_path = Path(COVER_SEEDS_JSON)
+        if not cover_seeds_path.exists():
+            print(
+                f"Error: {cover_seeds_path} not found. Run "
+                "scripts/generate_cover_seeds.py first."
+            )
+            sys.exit(1)
+        with open(cover_seeds_path) as f:
+            cover_seeds = json.load(f)["seeds"]
+        if args.milp:
+            seed_lattices = {(s["ell"], s["m"]) for s in cover_seeds}
+            stranded = seed_lattices & milp_dropped_lattices
+            if stranded:
+                print(
+                    f"Error: cover seeds exist at {sorted(stranded)}, which --milp "
+                    "never evaluates (STAGE2_LATTICES_MILP drops them). Regenerate "
+                    "without those lattices, or run without --milp."
+                )
+                sys.exit(1)
+        os.makedirs(output_dir, exist_ok=True)
+        patched_seed_path = str(Path(output_dir) / "_seed_with_cover_seeds.py")
+        try:
+            _write_cover_seeded_program(seed_path, cover_seeds, patched_seed_path)
+        except ValueError as exc:
+            print(f"Error: {exc}")
+            sys.exit(1)
+        seed_path = patched_seed_path
+        print(
+            f"Cover-seeding: {len(cover_seeds)} h-cover classes seeded into a "
+            f"copy of {original_seed_path} at {seed_path}"
+        )
+
     # Export config/seed content hashes as env vars, mirroring the
     # QCODE_RUN_NAME convention above: evaluator subprocess workers call
     # discovery_events.append_discovery_event() without a config_hash/
@@ -486,14 +692,13 @@ def main():
             # Write a patched copy the evaluator will use
             _milp_eval_path = str(Path(output_dir) / "_evaluator_milp.py")
             os.makedirs(output_dir, exist_ok=True)
-            eval_source = Path(EVALUATOR).read_text()
-            # Append the alias at the end of the file
-            patched = eval_source + (
+            _patch_file_append(
+                EVALUATOR,
                 "\n\n# --- MILP mode: override stage 2 ---\n"
                 "evaluate_stage2 = evaluate_stage2_milp\n"
-                "evaluate = evaluate_stage2_milp\n"
+                "evaluate = evaluate_stage2_milp\n",
+                _milp_eval_path,
             )
-            Path(_milp_eval_path).write_text(patched)
             # Use the patched evaluator
             EVALUATOR_ACTIVE = _milp_eval_path
             print(f"MILP mode: using evaluate_stage2_milp (patched evaluator)")
@@ -580,7 +785,10 @@ def main():
                 print(f"    - {name}")
         print(f"  Iterations: {args.iterations}")
         print(f"  API base: {api_base}")
-        print(f"  Seed: {seed_path}")
+        if seed_path != original_seed_path:
+            print(f"  Seed: {original_seed_path} (patched copy: {seed_path})")
+        else:
+            print(f"  Seed: {seed_path}")
         print(f"  Evaluator: {EVALUATOR_ACTIVE}")
         if args.noncss:
             print(f"  Mode: Non-CSS PBB codes")

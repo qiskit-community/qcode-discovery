@@ -92,11 +92,15 @@ def main():
         )
         elapsed = time.time() - t0
 
-        fom = k * d * d / n
         exact = details.get("exact", False)
-        tag = "exact" if exact else "upper bound"
-
-        print(f"  d = {d} ({tag}), FOM = {fom:.1f}, time = {elapsed:.1f}s")
+        if d is None:
+            # No incumbent (or k=0): no distance, no bound, no FOM.
+            fom = None
+            print(f"  no incumbent (MILP timed out, no bound), time = {elapsed:.1f}s")
+        else:
+            fom = k * d * d / n
+            tag = "exact" if exact else "upper bound"
+            print(f"  d = {d} ({tag}), FOM = {fom:.1f}, time = {elapsed:.1f}s")
         print(f"  d_x = {details.get('d_x', '?')}, d_z = {details.get('d_z', '?')}")
         print(f"  logicals checked: {details.get('num_logicals_checked', '?')}"
               f"/{details.get('total_logicals', '?')}", flush=True)
@@ -106,7 +110,7 @@ def main():
             "ell": ell, "m": m,
             "n": n, "k": k,
             "A": A, "B": B,
-            "d": d, "fom": round(fom, 2),
+            "d": d, "fom": round(fom, 2) if fom is not None else None,
             "exact": exact,
             "details": {k2: v for k2, v in details.items()
                         if k2 not in ("d_x_computed",)},
@@ -119,8 +123,10 @@ def main():
     print("-" * 50)
     for r in results:
         exact_str = "yes" if r["exact"] else "no"
-        print(f"{r['label']:<22} {r['n']:>4} {r['k']:>4} {r['d']:>4} "
-              f"{r['fom']:>6.1f} {exact_str:>6}")
+        d_str = "?" if r["d"] is None else str(r["d"])
+        fom_str = "?" if r["fom"] is None else f"{r['fom']:.1f}"
+        print(f"{r['label']:<22} {r['n']:>4} {r['k']:>4} {d_str:>4} "
+              f"{fom_str:>6} {exact_str:>6}")
 
     # Save
     out = Path(__file__).resolve().parent.parent / "results" / "milp_ga_codes.json"

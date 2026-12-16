@@ -115,19 +115,22 @@ RUNTIME_VERIFIED_INERT_REVISIONS: dict[str, dict[str, str]] = {
         ),
     },
     "evaluation/evaluator.py": {
-        "sha256": "d07a47484f4633dc613884aa231c6dc8b83797748e02e0c22eafc8317affd047",
+        "sha256": "fd76892164bc97ae050e047cd9e1a7107b279f82f87d5b7ebcdfe1dd16f18a7d",
         "reason": (
-            "evaluate_candidate_milp's all-timeout branch renamed its "
-            "uncertified d_lower_bound field to distance_screening_threshold, "
-            "dropped the stale +1 from its value (now milp_early_stop itself), "
-            "and expanded the comment explaining it is a search-scheduling "
-            "hint, not weak evidence of a bound on d; the docstring and a "
-            "stage comment were also reworded from 'exact distance' to "
-            "'distance bounds'/'MILP distance' to stop claiming every MILP "
-            "result is exact. The selection/distance stages never call that "
-            "function, this control's MILP stage produced no records, and no "
-            "summary reads the field or these comments, so outputs are "
-            "unaffected"
+            "evaluate_candidate_milp's all-timeout branch now reports "
+            "result['d']/result['fom'] as None (not the stale "
+            "distance_screening_threshold-bearing 0/0.0 pair), under stage "
+            "'milp_unresolved_timeout' (renamed from 'milp_promising_timeout'), "
+            "with 'or 0'/'is None' guards added at every downstream read of "
+            "those two fields in this module so a None never reaches an "
+            "int()/float() call; evaluate_batch_milp_parallel also gained an "
+            "OSError fallback to sequential evaluation when ProcessPoolExecutor "
+            "cannot allocate semaphores. The selection/distance stages never "
+            "call evaluate_candidate_milp, this control's MILP stage produced "
+            "no records (confirmed: every milp.jsonl under both output "
+            "directories has zero lines), and no summary reads these fields, "
+            "so outputs are unaffected; a later comment-only rewording in the "
+            "MILP timeout branch changes no code"
         ),
     },
 }
