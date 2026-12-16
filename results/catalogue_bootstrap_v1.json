@@ -1,0 +1,99 @@
+{
+  "schema_version": "catalogue-bootstrap-v1",
+  "generated_by": "scripts/freeze_v1_catalogue.py",
+  "pinned_git_commit_id": "ed4195b570f4c7306e063f28c96cea7c7c98300a",
+  "sources": {
+    "css_tex": {
+      "path": "paper/2606.02418/css_catalog_tables.tex",
+      "sha256": "e0a0353179da201fd9012f13590f19d30a94880a282f80c6e54c00ec937d9653",
+      "git_blob_id": "f539ecdd8f92808612fa051df91a063817aaa298"
+    },
+    "pbb_tex": {
+      "path": "paper/2606.02418/pbb_catalog_tables.tex",
+      "sha256": "419d07f2957fa702a419d83d3faad0106e7e2a761354999f7801b6fddbd944fe",
+      "git_blob_id": "fae95ce85b1884b2e50d1e685914e4959c45a819"
+    }
+  },
+  "scripts": {
+    "css_parser": {
+      "path": "tests/parse_css_catalog_tables.py",
+      "sha256": "2eccf5f681061c09785beadd828dc8c7b55738649180a319879a1683ec00ead1"
+    },
+    "freeze_script": {
+      "path": "scripts/freeze_v1_catalogue.py",
+      "sha256": "70ecadbf4d6f2c84b78e9d582b4b3a33f1d71bb99164f1f8b2565905e2f1c9c9"
+    }
+  },
+  "css_universe": {
+    "path": "results/css_catalog_universe.json",
+    "sha256": "0e851f34843fa2a10e8a3f3f242a26cd273b22772bcd07b722ba5d3680f2e24d",
+    "representation_count": 225,
+    "class_count": 99
+  },
+  "pbb_universe": {
+    "representation_count": 368,
+    "class_count": 368
+  },
+  "corrections": {
+    "css_known_errata": {
+      "n=288|e": {
+        "expect": {
+          "k": 40,
+          "d": 8
+        },
+        "A": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "source": "results/campaign4_milp_verified.jsonl (MILP-exact, d_x=d_z=8, 80/80 logicals proven optimal)"
+      }
+    },
+    "css_label_errata": {
+      "n=360|P|A=((0, 0), (0, 5), (0, 7))|B=((0, 0), (5, 0), (10, 0))": {
+        "expect": {
+          "k": 40,
+          "d": 2
+        },
+        "correct_cl": "O",
+        "source": "BLISS canonical_digest match against the table's other Cl.='O' rows (evaluation.tanner_equivalence)."
+      }
+    }
+  },
+  "assertions": {
+    "css_representations": 225,
+    "css_classes": 99,
+    "pbb_classes": 368
+  }
+}

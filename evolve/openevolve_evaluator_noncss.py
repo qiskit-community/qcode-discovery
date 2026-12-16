@@ -133,7 +133,7 @@ def _trust_level_for_result(result: dict) -> str:
     trust = result.get("trust_level")
     if trust:
         return trust
-    d = result.get("d", 0)
+    d = (result.get("d") or 0)
     n = result.get("n", 0)
     ratio = d / math.sqrt(n) if d > 0 and n > 0 else 0.0
     if ratio < 1.5:
@@ -154,7 +154,7 @@ def _trust_multiplier(result: dict) -> float:
 
 
 def _scored_fom(result: dict) -> float:
-    return result.get("fom", 0.0) * _trust_multiplier(result)
+    return (result.get("fom") or 0.0) * _trust_multiplier(result)
 
 
 def _error_result(error: str) -> dict:
@@ -203,7 +203,7 @@ def _build_and_check(
 
 def _log_code_jsonl(result: dict, run_name: str | None = None) -> None:
     """Append a code result to the run-specific all_codes.jsonl file."""
-    d = result.get("d", 0)
+    d = (result.get("d") or 0)
     if d <= 0:
         return
 
@@ -220,7 +220,7 @@ def _log_code_jsonl(result: dict, run_name: str | None = None) -> None:
         "n": result.get("n"),
         "k": result.get("k"),
         "d": d,
-        "fom": result.get("fom", 0.0),
+        "fom": (result.get("fom") or 0.0),
         "d_method": result.get("d_method"),
         "d_milp": result.get("d_milp"),
         "d_bposd": result.get("d_bposd"),
@@ -617,7 +617,7 @@ def evaluate_stage2(program_path: str) -> dict:
     # dominate the evolution loop.
     per_lattice_best: dict[tuple[int, int], float] = {}
     for r in metrics["all_results"]:
-        d_raw = r.get("d", 0)
+        d_raw = (r.get("d") or 0)
         k = r.get("k", 0)
         n = r.get("n", 0)
         if k <= 0 or n <= 0:
@@ -641,12 +641,12 @@ def evaluate_stage2(program_path: str) -> dict:
     # Show codes with d >= min_relevant_d and nonzero trust-adjusted score.
     credible_codes = []
     for r in metrics["all_results"]:
-        d_val = r.get("d", 0)
+        d_val = (r.get("d") or 0)
         if d_val >= min_relevant_d and _trust_multiplier(r) > 0:
             credible_codes.append(r)
 
     if credible_codes:
-        bc = max(credible_codes, key=lambda r: r.get("fom", 0.0))
+        bc = max(credible_codes, key=lambda r: (r.get("fom") or 0.0))
         artifacts["best_code"] = (
             f"[[{bc['n']},{bc['k']},≤{bc['d']}]] FOM={bc['fom']:.2f} "
             f"trust={_trust_level_for_result(bc)} "
@@ -716,8 +716,8 @@ def evaluate_stage2(program_path: str) -> dict:
     # Save credible codes
     credible_to_save = [
         r for r in metrics["all_results"]
-        if r.get("fom", 0) > 0
-        and r.get("d", 0) >= min_relevant_d
+        if (r.get("fom") or 0) > 0
+        and (r.get("d") or 0) >= min_relevant_d
         and _trust_multiplier(r) > 0
     ]
     if credible_to_save:

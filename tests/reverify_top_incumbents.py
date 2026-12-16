@@ -40,12 +40,18 @@ def load_top_incumbents(path: str, min_fom: float = 8.0) -> list[dict]:
     """Load incumbent codes above min_fom threshold."""
     results = []
     seen = set()
+    no_fom = 0
     with open(path) as f:
         for line in f:
             r = json.loads(line)
-            if r.get("stage") not in ("milp_incumbent", "milp_promising_timeout"):
+            if r.get("stage") not in ("milp_incumbent", "milp_promising_timeout", "milp_unresolved_timeout"):
                 continue
-            if r.get("fom", 0) < min_fom:
+            # A no-incumbent timeout has fom=None: no FOM can meet min_fom
+            # (the old 0 default skipped these rows too).
+            if r.get("fom") is None:
+                no_fom += 1
+                continue
+            if r["fom"] < min_fom:
                 continue
             # Deduplicate by (ell, m, sorted terms)
             key = (
@@ -57,6 +63,8 @@ def load_top_incumbents(path: str, min_fom: float = 8.0) -> list[dict]:
                 continue
             seen.add(key)
             results.append(r)
+    if no_fom:
+        logger.info("Skipped %d rows with no FOM (unresolved timeouts)", no_fom)
     results.sort(key=lambda x: -x["fom"])
     return results
 
@@ -108,10 +116,17 @@ def main():
     logger.info("Re-verification Results")
     logger.info("=" * 60)
 
-    results.sort(key=lambda x: -x.get("fom", 0))
+    # ``or 0``: a no-incumbent timeout returns d=None and fom=None.
+    results.sort(key=lambda x: -(x.get("fom") or 0))
     for i, r in enumerate(results):
         exact_flag = "EXACT" if r.get("d_is_exact") else "UB"
         stage = r.get("stage", "?")
+        if r.get("d") is None:
+            logger.info(
+                "  %2d. [[%d, %d, ?]] unresolved stage=%s  A=%s B=%s",
+                i + 1, r["n"], r["k"], stage, r["A_terms"], r["B_terms"],
+            )
+            continue
         logger.info(
             "  %2d. [[%d, %d, %d]] FOM=%.2f [%s] stage=%s  A=%s B=%s",
             i + 1, r["n"], r["k"], r["d"], r["fom"], exact_flag, stage,

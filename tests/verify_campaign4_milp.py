@@ -105,7 +105,7 @@ def main():
     # Summary
     exact = [r for r in results if r.get("d_is_exact")]
     incumbent = [r for r in results if r.get("stage") == "milp_incumbent"]
-    timeout = [r for r in results if r.get("stage") == "milp_promising_timeout"]
+    timeout = [r for r in results if r.get("stage") in ("milp_promising_timeout", "milp_unresolved_timeout")]
     low_d = [r for r in results if r.get("stage") == "milp_low_d"]
 
     logger.info("=" * 60)
@@ -118,7 +118,8 @@ def main():
     logger.info("  Low d (<=4):      %d", len(low_d))
 
     # Top verified codes
-    verified = [r for r in results if r.get("d", 0) > 0 and r.get("fom", 0) > 0]
+    # ``or 0``: a no-incumbent timeout returns d=None and fom=None.
+    verified = [r for r in results if (r.get("d") or 0) > 0 and (r.get("fom") or 0) > 0]
     verified.sort(key=lambda x: -x["fom"])
     if verified:
         logger.info("\nTop 20 MILP-verified codes:")

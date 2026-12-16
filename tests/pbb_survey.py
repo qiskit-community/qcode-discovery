@@ -198,6 +198,10 @@ def run_survey(
                 "A_terms": bc["A_terms"],
                 "B_terms": bc["B_terms"],
             }
+            if d is None:
+                # No incumbent (or k=0): no distance and no bound.
+                _print(f"  CSS k={bc['k']}: no incumbent (MILP timed out, no bound)")
+                continue
             exact_tag = "" if details.get("exact") else " (upper bound)"
             _print(f"  CSS k={bc['k']}: d={d}{exact_tag}")
 
@@ -326,7 +330,13 @@ def run_survey(
                     total_timeout=5,
                     early_stop=2,
                 )
-                if d <= 2:
+                # A no-incumbent timeout (or k=0) returns d=None (no distance,
+                # no bound) -- it proves d>2 was NOT established, so
+                # it must be escalated to Pass 2 like a real d>2 result,
+                # never counted as d<=2.
+                if details.get("all_timeout") or d is None:
+                    screened.append({**pc, "d_screen": None, "ub": ub})
+                elif d <= 2:
                     d2_count += 1
                 else:
                     screened.append({**pc, "d_screen": d, "ub": ub})
@@ -370,6 +380,14 @@ def run_survey(
                             total_timeout=milp_total_timeout,
                             early_stop=2,
                         )
+
+                        # A no-incumbent timeout (or k=0) gives d=None, not a
+                        # distance: record no result rather than a d/FOM.
+                        if details.get("all_timeout") or d is None:
+                            _print(f"    [{ci+1}/{len(codes_at_k)}] "
+                                  f"[[{pc['n']},{k_val},?]] no incumbent "
+                                  f"(MILP timed out, no bound)")
+                            continue
 
                         result = {**pc, "d": d, "ub": pc["ub"],
                                   "milp_details": details}

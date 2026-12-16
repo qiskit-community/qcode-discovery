@@ -8,6 +8,14 @@ Designed to run alongside the evolution campaign using idle cores/RAM.
 Output: results/campaign7_publication.jsonl -- one JSON record per code,
 written immediately on completion so no results are lost on interruption.
 
+Two BLISS hash namespaces (see CLAUDE.md's "Two BLISS hash namespaces"
+section): the persisted ``bliss_hash`` field is the legacy 16-char,
+edges-only namespace, kept read-only for provenance and never re-stamped.
+Resume (the ``already_done`` filter) instead keys on the 64-char
+``canonical_digest_noncss`` namespace, translating persisted legacy hashes
+through ``results/legacy_hash_compat.json`` (see
+``scripts/build_legacy_hash_compat.py``).
+
 Usage:
     # Default: 8 workers, all lattices, resume from existing output
     uv run python scripts/verify_publication.py
@@ -22,7 +30,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 import time
@@ -39,6 +46,7 @@ if PROJECT_ROOT not in sys.path:
 
 CODES_JSONL = "results/evolution/campaign7/all_codes_noncss.jsonl"
 OUTPUT_FILE = "results/campaign7_publication.jsonl"
+LEGACY_HASH_COMPAT_FILE = "results/legacy_hash_compat.json"
 
 
 # ---------------------------------------------------------------------------
@@ -46,55 +54,20 @@ OUTPUT_FILE = "results/campaign7_publication.jsonl"
 # ---------------------------------------------------------------------------
 
 def bliss_canonical_hash(ell: int, m: int, A_terms, B_terms, C_terms, D_terms) -> str:
-    """Compute BLISS canonical hash of a non-CSS PBB code's Tanner graph.
+    """Legacy 16-char BLISS hash of a non-CSS PBB code's Tanner graph.
 
-    Two codes with the same hash are isomorphic (identical up to qubit/check
-    relabeling). This is the definitive equivalence check -- more reliable
-    than polynomial-level comparisons which miss non-diagonal automorphisms.
-
-    The Tanner graph has 3 node colors:
-      - color 0: n qubit nodes
-      - color 1: n_checks nodes for X-support edges
-      - color 2: n_checks nodes for Z-support edges
-
-    This captures the full symplectic structure of non-CSS stabilizers.
-    Returns a 16-char hex hash (SHA-256 truncated).
+    Thin wrapper around the single shared implementation,
+    ``evaluation.tanner_equivalence.legacy_bliss_hash_noncss`` -- this
+    namespace is preserved read-only for provenance (matching persisted
+    ``bliss_hash`` values already on disk). New dedup/resume/join keys must
+    use ``canonical_digest_noncss`` (64-char) instead; see CLAUDE.md's "Two
+    BLISS hash namespaces" section and ``results/legacy_hash_compat.json``.
     """
-    import igraph as ig
-    import numpy as np
     from evaluation.pbb_code import build_pbb_code
+    from evaluation.tanner_equivalence import legacy_bliss_hash_noncss
 
     code = build_pbb_code(ell, m, A_terms, B_terms, C_terms, D_terms)
-    H = np.array(code.matrix.toarray() if hasattr(code.matrix, "toarray")
-                 else code.matrix) % 2
-    n_checks, two_n = H.shape
-    n = two_n // 2
-    H_X, H_Z = H[:, :n], H[:, n:]
-
-    total_nodes = n + 2 * n_checks
-    g = ig.Graph(total_nodes, directed=False)
-    colors = [0] * n + [1] * n_checks + [2] * n_checks
-    edges = []
-    for j in range(n_checks):
-        for i in range(n):
-            if H_X[j, i]:
-                edges.append((i, n + j))
-            if H_Z[j, i]:
-                edges.append((i, n + n_checks + j))
-        # Tie X-support vertex j to Z-support vertex j so any color-respecting
-        # graph isomorphism preserves the (X-part, Z-part) pairing of each
-        # stabilizer.  Without this edge BLISS would permit independent row
-        # permutations of the X- and Z-parts (sigma_X != sigma_Z), deciding a
-        # relation strictly broader than stabilizer permutation equivalence.
-        # See evaluation/tanner_equivalence.py "Non-CSS extension" for the
-        # full argument.
-        edges.append((n + j, n + n_checks + j))
-    g.add_edges(edges)
-
-    canon_perm = g.canonical_permutation(color=colors)
-    g_canon = g.permute_vertices(canon_perm)
-    canon_edges = tuple(sorted(g_canon.get_edgelist()))
-    return hashlib.sha256(str(canon_edges).encode()).hexdigest()[:16]
+    return legacy_bliss_hash_noncss(code)
 
 
 # ---------------------------------------------------------------------------
@@ -175,7 +148,10 @@ def publication_verify_worker(task: tuple) -> dict:
             verbose=False,
         )
         milp_exact = milp_details.get("exact", False)
-        milp_worked = d_milp < n
+        # d_milp is None on a no-incumbent timeout or k=0 (no distance, no
+        # bound), so it must never reach min(d_milp, d_bp) below.
+        milp_worked = ((not milp_details.get("all_timeout", False))
+                       and d_milp is not None and d_milp < n)
     except Exception as e:
         milp_details = {"error": str(e)}
 
@@ -336,23 +312,90 @@ def bliss_deduplicate(codes: list[dict]) -> list[dict]:
     return deduped
 
 
+def load_legacy_hash_compat_map(path: str = LEGACY_HASH_COMPAT_FILE) -> dict[str, str]:
+    """Load the legacy-hash -> canonical-digest deprecation bridge.
+
+    Returns ``{}`` if ``results/legacy_hash_compat.json`` hasn't been
+    generated yet (see ``scripts/build_legacy_hash_compat.py``); callers
+    fall back to a direct fresh recomputation from a row's own stored
+    polynomial terms.
+    """
+    p = Path(path)
+    if not p.exists():
+        return {}
+    with open(p) as f:
+        data = json.load(f)
+    return {
+        r["legacy_bliss_hash"]: r["canonical_digest_noncss"]
+        for r in data.get("records", [])
+    }
+
+
+def canonical_digest_for_code(ell: int, m: int, A_terms, B_terms, C_terms, D_terms) -> str:
+    """64-char ``canonical_digest_noncss`` for a non-CSS PBB code.
+
+    New dedup/resume/join keys use this namespace, never the legacy 16-char
+    ``bliss_hash``; see CLAUDE.md's "Two BLISS hash namespaces" section.
+    """
+    from evaluation.pbb_code import build_pbb_code
+    from evaluation.tanner_equivalence import canonical_digest_noncss
+
+    code = build_pbb_code(ell, m, A_terms, B_terms, C_terms, D_terms)
+    return canonical_digest_noncss(code)
+
+
+def resolve_canonical_digest(row: dict, compat_map: dict[str, str]) -> str | None:
+    """Translate a persisted row's legacy ``bliss_hash`` to a canonical digest.
+
+    Looks up the legacy hash in the compat map first (fast, and avoids
+    recanonicalizing the 368 published codes on every resume); falls back to
+    a direct fresh recomputation from the row's own stored polynomial terms
+    for rows the map doesn't cover (e.g. runs not yet folded into
+    ``campaign7_publication_merged.jsonl``).
+    """
+    legacy_hash = row.get("bliss_hash")
+    if legacy_hash and legacy_hash in compat_map:
+        return compat_map[legacy_hash]
+    try:
+        return canonical_digest_for_code(
+            row["ell"], row["m"],
+            [tuple(t) for t in row["A_terms"]],
+            [tuple(t) for t in row["B_terms"]],
+            [tuple(t) for t in row.get("C_terms", [])],
+            [tuple(t) for t in row.get("D_terms", [])],
+        )
+    except Exception:
+        return None
+
+
 def load_already_verified(output_path: str) -> set[str]:
-    """Load BLISS hashes of already-verified codes for resume support."""
+    """Load canonical digests of already-verified codes, for resume support.
+
+    Resume keys on the 64-char ``canonical_digest_noncss`` namespace, never
+    the legacy 16-char ``bliss_hash`` (CLAUDE.md's "Two BLISS hash
+    namespaces"): persisted rows may carry a pre-tying-edge legacy
+    ``bliss_hash`` that a fresh ``bliss_canonical_hash()`` recomputation
+    would never match (191 of the 368 published rows).
+    Persisted legacy hashes are translated through
+    ``results/legacy_hash_compat.json`` where possible, falling back to a
+    direct recomputation for rows outside the compat map's coverage.
+    """
     done = set()
     if not Path(output_path).exists():
         return done
+    compat_map = load_legacy_hash_compat_map()
     with open(output_path) as f:
         for line in f:
             line = line.strip()
             if not line:
                 continue
             try:
-                c = json.loads(line)
-                bh = c.get("bliss_hash")
-                if bh:
-                    done.add(bh)
+                row = json.loads(line)
             except json.JSONDecodeError:
                 continue
+            digest = resolve_canonical_digest(row, compat_map)
+            if digest:
+                done.add(digest)
     return done
 
 
@@ -445,7 +488,7 @@ def main():
         import math
         # Identify bad entries and backfill new fields on good entries
         good_results = []
-        bad_hashes = set()
+        bad_rows = []
         with open(args.output) as f:
             for line in f:
                 line = line.strip()
@@ -460,7 +503,7 @@ def main():
                     and r.get("k", 0) > 0
                 )
                 if has_bad_meta or not r.get("publication_quality", True):
-                    bad_hashes.add(r.get("bliss_hash"))
+                    bad_rows.append(r)
                 else:
                     # Backfill new fields if missing
                     if "trust_level" not in r:
@@ -486,13 +529,30 @@ def main():
         with open(args.output, "w") as f:
             for r in good_results:
                 f.write(json.dumps(r) + "\n")
-        already_done -= bad_hashes
-        print(f"  Rerun-bad: removed {len(bad_hashes)} entries, "
+        rerun_bad_compat_map = load_legacy_hash_compat_map()
+        bad_digests = {
+            d for d in (
+                resolve_canonical_digest(r, rerun_bad_compat_map) for r in bad_rows
+            )
+            if d
+        }
+        already_done -= bad_digests
+        print(f"  Rerun-bad: removed {len(bad_rows)} entries, "
               f"backfilled {len(good_results)} good results")
 
     if already_done:
-        codes = [c for c in codes if c.get("_bliss_hash") not in already_done]
-        print(f"  Resuming: {len(already_done)} already verified, "
+        before = len(codes)
+        codes = [
+            c for c in codes
+            if canonical_digest_for_code(
+                c["ell"], c["m"],
+                [tuple(t) for t in c["A_terms"]],
+                [tuple(t) for t in c["B_terms"]],
+                [tuple(t) for t in c["C_terms"]],
+                [tuple(t) for t in c["D_terms"]],
+            ) not in already_done
+        ]
+        print(f"  Resuming: {before - len(codes)} already verified, "
               f"{len(codes)} remaining")
 
     # Prioritize

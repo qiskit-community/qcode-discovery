@@ -242,6 +242,8 @@ paper/*/*
 paper/*/figures/*
 !paper/*/figures/*.py
 !paper/*/figures/*.pdf
+!paper/2606.02418/figures/fig_pareto_frontier.png
+!paper/2606.02418/figures/fig_ler_curves.png
 !paper/2610.06623/figures/weight5_pareto_comparison_data.csv
 !paper/2610.06623/figures/qldpc_challenge_bb_snapshot.json
 !paper/2610.06623/figures/qldpc_challenge_weight5_snapshot.json
@@ -249,6 +251,7 @@ paper/*/figures/*
 
 # Scratch/report files that live alongside the paper but aren't paper sources
 paper/*/all_codes.md
+!paper/2606.02418/all_codes.md
 paper/*/campaign4_report.md
 report-backup/
 
@@ -260,6 +263,7 @@ wandb/*
 
 # Claude Code local settings
 .claude/
+results/catalogue_manifest.lc_input.json
 results/codetables/*
 results/m3*/
 results/phase2d_*/

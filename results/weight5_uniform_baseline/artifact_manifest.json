@@ -1197,7 +1197,7 @@
     },
     "results/weight5_publication_manifest.json": {
       "bytes": 47708,
-      "sha256": "738225296793023e9535ed034daacd229ce55e61812e293ad29b21995808ec5d"
+      "sha256": "4db2f51da99d7270587003e7846169784f69d8212bbfd1e6c48d445f06117ab4"
     }
   },
   "executed_source_note": "This hash identifies the untracked sampler source loaded by the initial run; those exact source bytes were not separately archived. The released current source records the protocol and implements its deterministic replay. A documented one-variable rank repair replayed the same seeded stopping rule, replaced 16 of 19,332 selected indices, and evaluated only those replacements with the current source. Superseded records and before/after hashes are retained under each stream's repair directory.",
@@ -1213,40 +1213,40 @@
   },
   "source_files": {
     "evaluation/bb_code.py": {
-      "bytes": 4155,
-      "sha256": "07b47a77e230cca4720b82d325efa7d4790408b08b977f096de0bda68a13ed1a"
+      "bytes": 3697,
+      "sha256": "42ca66564844ef0d6b72652738fc055c1f597c8bf89d041c2740661fa1cbfbfa"
     },
     "evaluation/connectivity.py": {
-      "bytes": 21050,
-      "sha256": "2bbf0900b1b80fc5fbaa93444c0637dc1cc65aa4660625fb504d3e30e1cd3150"
+      "bytes": 28177,
+      "sha256": "17f69c93b5182f1f2d10d3676f3aa967a023ab888fc6a157fedb4b9ba67c1818"
     },
     "evaluation/distance.py": {
       "bytes": 6591,
       "sha256": "3808b9bcd780de4a04cd971e724e43790e4e6eb2c4b252cba4da5f0fad12d3b1"
     },
     "evaluation/distance_milp.py": {
-      "bytes": 21292,
-      "sha256": "ad997df2188395e4b66f7c96fa14cc88b247a602574860103d95d05f4472957b"
+      "bytes": 27409,
+      "sha256": "054f15eca425771a5baa98d42c80ad53b2b6d57e7595cb527c20a8c5b85494c5"
     },
     "evaluation/evaluator.py": {
-      "bytes": 28363,
-      "sha256": "d07a47484f4633dc613884aa231c6dc8b83797748e02e0c22eafc8317affd047"
+      "bytes": 29086,
+      "sha256": "fd76892164bc97ae050e047cd9e1a7107b279f82f87d5b7ebcdfe1dd16f18a7d"
     },
     "evaluation/gates.py": {
       "bytes": 5934,
       "sha256": "b7720decede9fa80a90c6a84c1c4121281f8e5dd6f62ce907af8b301d0d28372"
     },
     "evaluation/tanner_equivalence.py": {
-      "bytes": 16824,
-      "sha256": "9e989f0bf789378009301942a1a23a444cf70520e366de215359d3ac2e04e432"
+      "bytes": 18365,
+      "sha256": "1dcb49ea8b10ef00f38e28a77ef233dd21917ac16662356f332afd3dcc4d7595"
     },
     "scripts/audit_weight5_css_low_weight.py": {
       "bytes": 35833,
       "sha256": "24c363d3c0c78261e80d3e29d79c0307b5505c4bb2f3e8c2f369ccd4757f160d"
     },
     "scripts/run_weight5_uniform_baseline.py": {
-      "bytes": 143615,
-      "sha256": "4c62de86a100a3a1b0cfd567547953bb6dd3f631892d7a2975c01a88eb86a19b"
+      "bytes": 143873,
+      "sha256": "51125bf467b656bf9f64876b411236fe2a372aa44aa132d5a442e5c7db57dad9"
     }
   }
 }

@@ -1,0 +1,11553 @@
+[
+  {
+    "table": "n=144",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 12,
+    "d": 12,
+    "fom": 12.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 12,
+    "d": 12,
+    "fom": 12.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 144,
+    "k": 12,
+    "d": 12,
+    "fom": 12.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 144,
+    "k": 12,
+    "d": 12,
+    "fom": 12.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 144,
+    "k": 12,
+    "d": 12,
+    "fom": 12.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 144,
+    "k": 12,
+    "d": 12,
+    "fom": 12.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "K",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 8,
+    "d": 12,
+    "fom": 8.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "L",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "n": 144,
+    "k": 8,
+    "d": 12,
+    "fom": 8.0,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "M",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "n": 144,
+    "k": 16,
+    "d": 8,
+    "fom": 7.1,
+    "d_osd0": 8,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "M",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        11,
+        1
+      ]
+    ],
+    "n": 144,
+    "k": 16,
+    "d": 8,
+    "fom": 7.1,
+    "d_osd0": 8,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "M",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "n": 144,
+    "k": 16,
+    "d": 8,
+    "fom": 7.1,
+    "d_osd0": 8,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "M",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        5,
+        11
+      ]
+    ],
+    "n": 144,
+    "k": 16,
+    "d": 8,
+    "fom": 7.1,
+    "d_osd0": 8,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "N",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 16,
+    "d": 8,
+    "fom": 7.1,
+    "d_osd0": 14,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "A",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 24,
+    "d": 6,
+    "fom": 6.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "A",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 24,
+    "d": 6,
+    "fom": 6.0,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "A",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 24,
+    "d": 6,
+    "fom": 6.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "F"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "A",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 24,
+    "d": 6,
+    "fom": 6.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 6,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "B",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 16,
+    "d": 6,
+    "fom": 4.0,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 6,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 6,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "C",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 16,
+    "d": 6,
+    "fom": 4.0,
+    "d_osd0": 6,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 6,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 6,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "D",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 4,
+    "fom": 3.6,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "Other",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "E",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 16,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 4,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 4,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 4,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "E",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 16,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 4,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 4,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 4,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "F",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 16,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 4,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 4,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 4,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "F",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 16,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 4,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 4,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 4,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "G",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "SD",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "G",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 14,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "SD",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "G",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "SD",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "G",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "SD",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "G",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "SD",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "G",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 14,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "SD",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 14,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 8,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 6,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "F"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 6,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 6,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 32,
+    "d": 2,
+    "fom": 0.9,
+    "d_osd0": 14,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 6,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "I",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "B": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 144,
+    "k": 24,
+    "d": 2,
+    "fom": 0.7,
+    "d_osd0": 6,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 6,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 4,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "SD",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "O",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        9,
+        3
+      ]
+    ],
+    "n": 144,
+    "k": 54,
+    "d": 4,
+    "fom": 6.0,
+    "d_osd0": 26,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 24,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 22,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "O",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 54,
+    "d": 4,
+    "fom": 6.0,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 24,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 24,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "DM",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "O",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        9,
+        3
+      ]
+    ],
+    "n": 144,
+    "k": 54,
+    "d": 4,
+    "fom": 6.0,
+    "d_osd0": 28,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 24,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 24,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "P",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 6,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 24,
+    "d": 6,
+    "fom": 6.0,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=144",
+    "cl": "P",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        11,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 144,
+    "k": 24,
+    "d": 6,
+    "fom": 6.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "A",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 24,
+    "d": 12,
+    "fom": 12.0,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 18,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E",
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "A",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 24,
+    "d": 12,
+    "fom": 12.0,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "F",
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "X",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 50,
+    "d": 8,
+    "fom": 11.1,
+    "d_osd0": 48,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 44,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 34,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "X",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "n": 288,
+    "k": 50,
+    "d": 8,
+    "fom": 11.1,
+    "d_osd0": 56,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 42,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 34,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "Y",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        14,
+        1
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        7
+      ]
+    ],
+    "n": 288,
+    "k": 8,
+    "d": 20,
+    "fom": 11.1,
+    "d_osd0": 38,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 24,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 22,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "Z",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 48,
+    "d": 8,
+    "fom": 10.7,
+    "d_osd0": 50,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 50,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 40,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "a",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 12,
+    "d": 16,
+    "fom": 10.7,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "b",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "n": 288,
+    "k": 46,
+    "d": 8,
+    "fom": 10.2,
+    "d_osd0": 40,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 44,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 36,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "b",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 46,
+    "d": 8,
+    "fom": 10.2,
+    "d_osd0": 52,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 42,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 36,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "c",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "n": 288,
+    "k": 18,
+    "d": 12,
+    "fom": 9.0,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "d",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        17,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 8,
+    "d": 18,
+    "fom": 9.0,
+    "d_osd0": 38,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 22,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 18,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "d",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        14,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 8,
+    "d": 18,
+    "fom": 9.0,
+    "d_osd0": 38,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 22,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 18,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "d",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        16,
+        5
+      ],
+      [
+        17,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 8,
+    "d": 18,
+    "fom": 9.0,
+    "d_osd0": 22,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 18,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "e",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 16,
+    "m": 9,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "n": 288,
+    "k": 40,
+    "d": 8,
+    "fom": 8.9,
+    "d_osd0": 45,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 41,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 35,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ],
+    "erratum_corrected": "results/campaign4_milp_verified.jsonl (MILP-exact, d_x=d_z=8, 80/80 logicals proven optimal)"
+  },
+  {
+    "table": "n=288",
+    "cl": "B",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 12,
+    "fom": 8.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "B",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        1
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 12,
+    "fom": 8.0,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "B",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        7
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 12,
+    "fom": 8.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "C",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 12,
+    "fom": 8.0,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "C",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        9,
+        3
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 12,
+    "fom": 8.0,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "Other",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "D",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 10,
+    "fom": 5.6,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "E",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        11,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 10,
+    "fom": 5.6,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "F",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        11,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 6,
+    "fom": 4.0,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 26,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 26,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "F"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "G",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        5
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 8,
+    "fom": 3.6,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 8,
+    "fom": 3.6,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "I",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 8,
+    "fom": 3.6,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "I",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 8,
+    "fom": 3.6,
+    "d_osd0": 8,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        1
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 8,
+    "fom": 3.6,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "G",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 8,
+    "fom": 3.6,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "K",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        1
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 8,
+    "fom": 3.6,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "L",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        5
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 8,
+    "fom": 3.6,
+    "d_osd0": 8,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "M",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 6,
+    "fom": 2.0,
+    "d_osd0": 6,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 6,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 6,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "N",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 6,
+    "fom": 2.0,
+    "d_osd0": 6,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 6,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 6,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "O",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 32,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 22,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 22,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "P",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 28,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "Q",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 22,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 22,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 18,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "R",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 22,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 18,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "S",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "Other",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "Q",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        16,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 28,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 22,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "O",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 30,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 26,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "T",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "T",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "T",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "T",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "T",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "T",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "F"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "T",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "O",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 30,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 24,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "T",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "T",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "U",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "SD",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "V",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "U",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "SD",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        11
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        7
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 14,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        20,
+        0
+      ],
+      [
+        22,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        7
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 14,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "F"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        14,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "V",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "V",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        11
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 14,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "U",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 22,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "SD",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "V",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        11
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "V",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 14,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 6,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "V",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 6,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "f",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 16,
+    "m": 9,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 36,
+    "d": 8,
+    "fom": 8.0,
+    "d_osd0": 44,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 37,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 34,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "g",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 12,
+    "fom": 8.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "h",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 16,
+    "m": 9,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        14,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 12,
+    "fom": 8.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "h",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 16,
+    "m": 9,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        14,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 12,
+    "fom": 8.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "i",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        19,
+        5
+      ],
+      [
+        23,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 16,
+    "d": 12,
+    "fom": 8.0,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "j",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "n": 288,
+    "k": 32,
+    "d": 8,
+    "fom": 7.1,
+    "d_osd0": 30,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 26,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "k",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 8,
+    "d": 16,
+    "fom": 7.1,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "k",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 8,
+    "d": 16,
+    "fom": 7.1,
+    "d_osd0": 44,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "l",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "n": 288,
+    "k": 8,
+    "d": 16,
+    "fom": 7.1,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "m",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "n": 288,
+    "k": 8,
+    "d": 16,
+    "fom": 7.1,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "n",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 16,
+    "m": 9,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        2
+      ]
+    ],
+    "n": 288,
+    "k": 14,
+    "d": 12,
+    "fom": 7.0,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "o",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        16,
+        3
+      ]
+    ],
+    "n": 288,
+    "k": 14,
+    "d": 12,
+    "fom": 7.0,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "p",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 50,
+    "d": 6,
+    "fom": 6.2,
+    "d_osd0": 38,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 44,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 38,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "q",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 18,
+    "m": 8,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 28,
+    "d": 8,
+    "fom": 6.2,
+    "d_osd0": 28,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 22,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 22,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "r",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        10,
+        4
+      ]
+    ],
+    "n": 288,
+    "k": 48,
+    "d": 6,
+    "fom": 6.0,
+    "d_osd0": 38,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 34,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 32,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "r",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        4,
+        10
+      ]
+    ],
+    "n": 288,
+    "k": 48,
+    "d": 6,
+    "fom": 6.0,
+    "d_osd0": 36,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 36,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 32,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "s",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        22,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "n": 288,
+    "k": 48,
+    "d": 6,
+    "fom": 6.0,
+    "d_osd0": 46,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 42,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 36,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "t",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        11,
+        2
+      ]
+    ],
+    "n": 288,
+    "k": 12,
+    "d": 12,
+    "fom": 6.0,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "t",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 12,
+    "d": 12,
+    "fom": 6.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "t",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 12,
+    "d": 12,
+    "fom": 6.0,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "t",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 12,
+    "d": 12,
+    "fom": 6.0,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "t",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 12,
+    "d": 12,
+    "fom": 6.0,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "t",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        9,
+        2
+      ]
+    ],
+    "n": 288,
+    "k": 12,
+    "d": 12,
+    "fom": 6.0,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "u",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        21,
+        2
+      ]
+    ],
+    "n": 288,
+    "k": 12,
+    "d": 12,
+    "fom": 6.0,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "v",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 12,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "n": 288,
+    "k": 12,
+    "d": 12,
+    "fom": 6.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "w",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 12,
+    "d": 12,
+    "fom": 6.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=288",
+    "cl": "w",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 24,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "n": 288,
+    "k": 12,
+    "d": 12,
+    "fom": 6.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "U",
+    "untrusted": true,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        25,
+        0
+      ],
+      [
+        26,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 8,
+    "d": 30,
+    "fom": 20.0,
+    "d_osd0": 30,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 30,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 30,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "V",
+    "untrusted": true,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        25,
+        0
+      ],
+      [
+        26,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 12,
+    "d": 24,
+    "fom": 19.2,
+    "d_osd0": 30,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 30,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 26,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "W",
+    "untrusted": false,
+    "campaign4_primed": true,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        6,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "n": 360,
+    "k": 20,
+    "d": 14,
+    "fom": 10.9,
+    "d_osd0": 23,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 19,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "X",
+    "untrusted": false,
+    "campaign4_primed": true,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        25,
+        0
+      ],
+      [
+        26,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 8,
+    "d": 22,
+    "fom": 10.8,
+    "d_osd0": 30,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 30,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 31,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "Y",
+    "untrusted": false,
+    "campaign4_primed": true,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        9,
+        9
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        9,
+        3
+      ]
+    ],
+    "n": 360,
+    "k": 24,
+    "d": 12,
+    "fom": 9.6,
+    "d_osd0": 48,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 37,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 40,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "A",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        14,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 16,
+    "d": 14,
+    "fom": 8.7,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "Z",
+    "untrusted": false,
+    "campaign4_primed": true,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "n": 360,
+    "k": 16,
+    "d": 14,
+    "fom": 8.7,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "A",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 16,
+    "d": 14,
+    "fom": 8.7,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "A",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 16,
+    "d": 14,
+    "fom": 8.7,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "B",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 16,
+    "d": 12,
+    "fom": 6.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "B",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 16,
+    "d": 12,
+    "fom": 6.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "C",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        11,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 16,
+    "d": 12,
+    "fom": 6.4,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "D",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 16,
+    "d": 10,
+    "fom": 4.4,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 10,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "E",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        3
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 20,
+    "d": 8,
+    "fom": 3.6,
+    "d_osd0": 8,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "F",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        2
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        15,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 20,
+    "d": 8,
+    "fom": 3.6,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "G",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        15,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 20,
+    "d": 6,
+    "fom": 2.0,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 6,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "Other",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "G",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        15,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        1
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        15,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 20,
+    "d": 6,
+    "fom": 2.0,
+    "d_osd0": 6,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 6,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 6,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        25,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 28,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 28,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 24,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 24,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        20,
+        0
+      ],
+      [
+        25,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 24,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 28,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 24,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 24,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        20,
+        0
+      ],
+      [
+        25,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 24,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "H",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        25,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 4,
+    "fom": 1.8,
+    "d_osd0": 28,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 22,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "I",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 26,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 22,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "Other",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        18,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "F"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 22,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        14,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        16,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "J",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 4,
+    "fom": 1.4,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "K",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 24,
+    "d": 4,
+    "fom": 1.1,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "Other",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "K",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        15,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 24,
+    "d": 4,
+    "fom": 1.1,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 4,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "L",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        6
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 20,
+    "d": 4,
+    "fom": 0.9,
+    "d_osd0": 8,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "M",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 20,
+    "d": 4,
+    "fom": 0.9,
+    "d_osd0": 4,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 4,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 4,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "Other",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "N",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        11
+      ]
+    ],
+    "n": 360,
+    "k": 16,
+    "d": 4,
+    "fom": 0.7,
+    "d_osd0": 4,
+    "d_osd0_matched_milp": true,
+    "d_cs_sp": 4,
+    "d_cs_sp_matched_milp": true,
+    "d_cs_ms": 4,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "Other",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "O",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        11
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 28,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 26,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 24,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "O",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        7
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 22,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 22,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "O",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 22,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 26,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "F"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "P",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 30,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 22,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "O",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        11
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 24,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 28,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "P",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        11
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "P",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 22,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 24,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "Q",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        19,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 22,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 22,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "O",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 22,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 18,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "P",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        11
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 26,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 24,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "O",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        7
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 26,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 22,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ],
+    "cl_printed": "P",
+    "label_corrected": "BLISS canonical_digest match against the table's other Cl.='O' rows (evaluation.tanner_equivalence)."
+  },
+  {
+    "table": "n=360",
+    "cl": "P",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 40,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 22,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 18,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "R",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "S",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 18,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "R",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        22,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 18,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "Q",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 22,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "R",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "R",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "R",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 12,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 18,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "S",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 12,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "R",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        14,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 10,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 16,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "S",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 18,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "F"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "T",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 8,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "R",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 8,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "Q",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 6,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 24,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "R",
+    "untrusted": false,
+    "campaign4_primed": false,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        26,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 32,
+    "d": 2,
+    "fom": 0.4,
+    "d_osd0": 6,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 10,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 18,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "UV",
+    "campaigns": [
+      "E"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "a",
+    "untrusted": false,
+    "campaign4_primed": true,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        7,
+        5
+      ]
+    ],
+    "n": 360,
+    "k": 26,
+    "d": 10,
+    "fom": 7.2,
+    "d_osd0": 40,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 44,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 40,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "b",
+    "untrusted": false,
+    "campaign4_primed": true,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "n": 360,
+    "k": 18,
+    "d": 12,
+    "fom": 7.2,
+    "d_osd0": 36,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 14,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "c",
+    "untrusted": false,
+    "campaign4_primed": true,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "n": 360,
+    "k": 8,
+    "d": 18,
+    "fom": 7.2,
+    "d_osd0": 66,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "d",
+    "untrusted": false,
+    "campaign4_primed": true,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        13,
+        3
+      ]
+    ],
+    "n": 360,
+    "k": 8,
+    "d": 18,
+    "fom": 7.2,
+    "d_osd0": 48,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 34,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 20,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "e",
+    "untrusted": false,
+    "campaign4_primed": true,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        14,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        13,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 24,
+    "d": 10,
+    "fom": 6.7,
+    "d_osd0": 30,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 34,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 22,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "f",
+    "untrusted": false,
+    "campaign4_primed": true,
+    "ell": 30,
+    "m": 6,
+    "A": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "B": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        21,
+        0
+      ]
+    ],
+    "n": 360,
+    "k": 24,
+    "d": 10,
+    "fom": 6.7,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 20,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 18,
+    "d_cs_ms_matched_milp": false,
+    "pattern": "XY",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "g",
+    "untrusted": false,
+    "campaign4_primed": true,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        13,
+        4
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        10
+      ]
+    ],
+    "n": 360,
+    "k": 16,
+    "d": 12,
+    "fom": 6.4,
+    "d_osd0": 16,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 14,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  },
+  {
+    "table": "n=360",
+    "cl": "h",
+    "untrusted": false,
+    "campaign4_primed": true,
+    "ell": 15,
+    "m": 12,
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "B": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "n": 360,
+    "k": 16,
+    "d": 12,
+    "fom": 6.4,
+    "d_osd0": 20,
+    "d_osd0_matched_milp": false,
+    "d_cs_sp": 16,
+    "d_cs_sp_matched_milp": false,
+    "d_cs_ms": 12,
+    "d_cs_ms_matched_milp": true,
+    "pattern": "MX",
+    "campaigns": [
+      "A"
+    ]
+  }
+]

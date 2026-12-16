@@ -70,9 +70,10 @@ def milp_probe(ell, m, A, B, timeout_per_logical=60, total_timeout=300):
         early_stop=2,
         verbose=False,
     )
+    # d is None on a no-incumbent timeout or k=0: no distance, no FOM.
     return {
         "n": n, "k": k, "d": d,
-        "fom": k * d * d / n if d > 0 else 0,
+        "fom": k * d * d / n if d is not None and d > 0 else None,
         "exact": det.get("exact", False),
         "logicals_optimal": det.get("logicals_optimal", 0),
         "total_logicals": det.get("total_logicals", 0),
@@ -150,7 +151,7 @@ def main():
             try:
                 probe = milp_probe(ell, m_val, r["A_terms"], r["B_terms"],
                                    timeout_per_logical, total_timeout)
-                if probe["fom"] > best_fom:
+                if probe["fom"] is not None and probe["fom"] > best_fom:
                     best_fom = probe["fom"]
                     best_result = probe
             except Exception:

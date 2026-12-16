@@ -220,23 +220,33 @@ def main():
             total_timeout=args.milp_timeout,
         )
         t3 = time.time()
+        # d_milp is None on a no-incumbent timeout or k=0: no bound either way.
+        milp_timed_out = details.get("all_timeout", False) or d_milp is None
         result["tier3_time"] = round(t3 - t0, 1)
-        result["tier3_d"] = d_milp
+        result["tier3_d"] = None if milp_timed_out else d_milp
         result["tier3_exact"] = details.get("exact", False)
         result["tier3_logicals_checked"] = details.get("num_logicals_checked", 0)
         result["tier3_logicals_optimal"] = details.get("logicals_optimal", 0)
-        exact_tag = "EXACT" if details.get("exact") else "upper bound"
-        print(f"    d={'=' if details.get('exact') else '<='}{d_milp} ({exact_tag}, "
-              f"{details.get('num_logicals_checked',0)}/{details.get('total_logicals',0)} logicals, "
-              f"{t3-t0:.1f}s)")
+        if milp_timed_out:
+            # No incumbent found at all: MILP gives no upper bound and a
+            # timeout proves no lower bound either. d_milp is None, so it
+            # must not be folded into min(d_osd, d_milp) below.
+            result["tier3_lower_bound"] = None
+            print(f"    no incumbent found (no bound, {t3-t0:.1f}s)")
+        else:
+            exact_tag = "EXACT" if details.get("exact") else "upper bound"
+            print(f"    d={'=' if details.get('exact') else '<='}{d_milp} ({exact_tag}, "
+                  f"{details.get('num_logicals_checked',0)}/{details.get('total_logicals',0)} logicals, "
+                  f"{t3-t0:.1f}s)")
 
-        # Final verdict: take the minimum across all tiers
-        d_final = min(d_osd, d_milp)
+        # Final verdict: take the minimum across all tiers that actually
+        # produced an upper bound. A timed-out MILP contributes no bound.
+        d_final = d_osd if milp_timed_out else min(d_osd, d_milp)
         result["verified_d"] = d_final
         fom = k * d_final * d_final / n if d_final > 0 else 0
         result["verified_fom"] = round(fom, 2)
-        result["verified_exact"] = details.get("exact", False)
-        print(f"  VERDICT: d{'=' if details.get('exact') else '<='}{d_final}, "
+        result["verified_exact"] = (not milp_timed_out) and details.get("exact", False)
+        print(f"  VERDICT: d{'=' if result['verified_exact'] else '<='}{d_final}, "
               f"FOM={fom:.2f} (was {fom_orig})")
 
         results.append(result)

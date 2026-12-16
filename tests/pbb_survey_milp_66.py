@@ -87,7 +87,7 @@ def main():
     t0 = time.monotonic()
 
     # Re-find base codes (same as survey)
-    from tests.ptb_survey import find_css_base_codes_fast, random_multi_term_poly
+    from tests.pbb_survey import find_css_base_codes_fast, random_multi_term_poly
     base_codes = find_css_base_codes_fast(ell, m)
     by_k = {}
     for bc in base_codes:
@@ -179,6 +179,10 @@ def main():
             total_timeout=args.total_timeout, early_stop=2,
         )
         css_results[bc["k"]] = {"d": d, "exact": details.get("exact", False)}
+        if d is None:
+            # No incumbent (or k=0): no distance and no bound.
+            _print(f"  CSS k={bc['k']}: no incumbent (MILP timed out, no bound)")
+            continue
         exact_tag = "" if details.get("exact") else "≤"
         _print(f"  CSS k={bc['k']}: d{exact_tag}{d}")
 
@@ -202,7 +206,13 @@ def main():
                 total_timeout=args.screen_timeout,
                 early_stop=2,
             )
-            if d <= 2:
+            # A no-incumbent timeout (or k=0) returns d=None (no distance,
+            # no bound) -- it proves d>2 was NOT established, so it must be
+            # escalated to Pass 2 exactly like a real d>2 result, never
+            # counted as d<=2.
+            if details.get("all_timeout") or d is None:
+                screened.append({**pc, "d_screen": None, "ub": ub})
+            elif d <= 2:
                 d2_count += 1
             else:
                 screened.append({**pc, "d_screen": d, "ub": ub})
@@ -247,6 +257,14 @@ def main():
                         total_timeout=args.total_timeout,
                         early_stop=2,
                     )
+
+                    # A no-incumbent timeout (or k=0) gives d=None, not a
+                    # distance: record no result rather than a d/FOM.
+                    if details.get("all_timeout") or d is None:
+                        _print(f"    [{ci+1}/{len(codes_at_k)}] "
+                              f"[[{pc['n']},{k_val},?]] no incumbent "
+                              f"(MILP timed out, no bound)")
+                        continue
 
                     result = {**pc, "d": d, "ub": pc["ub"],
                               "milp_details": {k: v for k, v in details.items()

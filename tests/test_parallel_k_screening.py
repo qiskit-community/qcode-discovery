@@ -1,4 +1,5 @@
 """Test parallel k-screening correctness and speedup."""
+import concurrent.futures
 import sys
 from pathlib import Path
 
@@ -47,6 +48,21 @@ def test_correctness():
         print(f"  [[{r['n']},{r['k']},{r['d']}]] stage={r['stage']} OK")
 
     print("Correctness: PASS")
+
+
+def test_semaphore_allocation_failure_falls_back_to_sequential(monkeypatch):
+    class FailingExecutor:
+        def __init__(self, *args, **kwargs):
+            raise OSError(28, "No space left on device")
+
+    monkeypatch.setattr(concurrent.futures, "ProcessPoolExecutor", FailingExecutor)
+    tasks = [
+        (12, 6, [(3, 0), (0, 1), (0, 2)], [(0, 3), (1, 0), (2, 0)]),
+    ]
+    results = evaluate_batch_milp_parallel(tasks, quick=True, max_workers=4)
+    assert len(results) == 1
+    assert results[0]["n"] == 144
+    assert results[0]["k"] == 12
 
 
 if __name__ == "__main__":

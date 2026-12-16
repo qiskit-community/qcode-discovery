@@ -245,29 +245,22 @@ def is_equivalently_css(code: QuditCode) -> dict:
 
 
 def _gf2_rank(mat: np.ndarray) -> int:
-    """Compute rank of a binary matrix over GF(2) via row reduction.
-
-    Elimination is vectorized over rows (boolean-mask XOR) rather than a
-    Python-level loop -- this is the dominant cost of the non-CSS gate
-    (called ~100x per candidate via ``verify_lc_bruteforce``), so the
-    per-row Python loop dominated wall-clock at large lattice sizes.
-    """
+    """Compute rank of a binary matrix over GF(2) via row reduction."""
     M = mat.copy() % 2
     rows, cols = M.shape
     r = 0
     for c in range(cols):
-        if r == rows:
-            break
-        nz = np.flatnonzero(M[r:, c])
-        if nz.size == 0:
+        found = None
+        for i in range(r, rows):
+            if M[i, c]:
+                found = i
+                break
+        if found is None:
             continue
-        found = r + int(nz[0])
-        if found != r:
-            M[[r, found]] = M[[found, r]]
-        mask = M[:, c].astype(bool)
-        mask[r] = False
-        if mask.any():
-            M[mask] ^= M[r]
+        M[[r, found]] = M[[found, r]]
+        for i in range(rows):
+            if i != r and M[i, c]:
+                M[i] = (M[i] + M[r]) % 2
         r += 1
     return r
 

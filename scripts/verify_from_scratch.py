@@ -18,7 +18,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import os
@@ -47,39 +46,20 @@ VERIFIED_FILE = "results/campaign7_verified_all.jsonl"
 # ---------------------------------------------------------------------------
 
 def bliss_canonical_hash(ell, m, A_terms, B_terms, C_terms, D_terms):
-    """Compute BLISS canonical hash of a non-CSS PBB code's Tanner graph."""
-    import igraph as ig
-    import numpy as np
+    """Legacy 16-char BLISS hash of a non-CSS PBB code's Tanner graph.
+
+    Thin wrapper around the single shared implementation,
+    ``evaluation.tanner_equivalence.legacy_bliss_hash_noncss`` -- this
+    namespace is preserved read-only for provenance (matching persisted
+    ``bliss_hash`` values already on disk). New dedup/resume/join keys must
+    use ``canonical_digest_noncss`` (64-char) instead; see CLAUDE.md's "Two
+    BLISS hash namespaces" section and ``results/legacy_hash_compat.json``.
+    """
     from evaluation.pbb_code import build_pbb_code
+    from evaluation.tanner_equivalence import legacy_bliss_hash_noncss
 
     code = build_pbb_code(ell, m, A_terms, B_terms, C_terms, D_terms)
-    H = np.array(code.matrix.toarray() if hasattr(code.matrix, "toarray")
-                 else code.matrix) % 2
-    n_checks, two_n = H.shape
-    n = two_n // 2
-    H_X, H_Z = H[:, :n], H[:, n:]
-
-    total_nodes = n + 2 * n_checks
-    g = ig.Graph(total_nodes, directed=False)
-    colors = [0] * n + [1] * n_checks + [2] * n_checks
-    edges = []
-    for j in range(n_checks):
-        for i in range(n):
-            if H_X[j, i]:
-                edges.append((i, n + j))
-            if H_Z[j, i]:
-                edges.append((i, n + n_checks + j))
-        # Tie X-support vertex j to Z-support vertex j so any color-respecting
-        # graph isomorphism preserves the (X-part, Z-part) pairing of each
-        # stabilizer.  See evaluation/tanner_equivalence.py "Non-CSS extension"
-        # for the full argument.
-        edges.append((n + j, n + n_checks + j))
-    g.add_edges(edges)
-
-    canon_perm = g.canonical_permutation(color=colors)
-    g_canon = g.permute_vertices(canon_perm)
-    canon_edges = tuple(sorted(g_canon.get_edgelist()))
-    return hashlib.sha256(str(canon_edges).encode()).hexdigest()[:16]
+    return legacy_bliss_hash_noncss(code)
 
 
 def hash_worker(task):
@@ -164,7 +144,10 @@ def publication_verify_worker(task):
             verbose=False,
         )
         milp_exact = milp_details.get("exact", False)
-        milp_worked = d_milp < n
+        # d_milp is None on a no-incumbent timeout or k=0 (no distance, no
+        # bound), so it must never reach min(d_milp, d_bp) below.
+        milp_worked = ((not milp_details.get("all_timeout", False))
+                       and d_milp is not None and d_milp < n)
     except Exception as e:
         milp_details = {"error": str(e)}
 

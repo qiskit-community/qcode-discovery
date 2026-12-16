@@ -1,12 +1,15 @@
 """Tests for stabilizer connectivity and direct-sum decomposition."""
 
 import numpy as np
+import pytest
 
 from evaluation.bb_code import build_bb_code
 from evaluation.pbb_code import build_pbb_code
 from evaluation.connectivity import (
     bicycle_translation_component_count,
+    bicycle_translation_components,
     bicycle_translation_is_connected,
+    component_presentation_digest,
     tanner_components,
     stabilizer_components,
     decompose,
@@ -79,6 +82,57 @@ class TestBicycleTranslationGate:
             bicycle_translation_component_count(
                 6, 6, [(0, 0), (0, 0)], [(0, 0), (1, 0)]
             )
+
+
+class TestBicycleTranslationComponents:
+    """``bicycle_translation_components`` must return the exact same
+    partition as ``tanner_components`` on the real generator matrix, not
+    just a matching component count -- cross-checked here on every known
+    disconnected CSS/PBB fixture used elsewhere in this module plus a
+    connected control, since the count alone can't catch a wrong L/R
+    coset-pairing offset."""
+
+    def test_matches_tanner_components_on_connected_css(self):
+        ell, m = 10, 9
+        A = [(0, 0), (5, 1), (2, 2)]
+        B = [(0, 0), (3, 3)]
+        code = build_bb_code(ell, m, A, B)
+        assert bicycle_translation_components(ell, m, A, B) == tanner_components(code)
+
+    def test_matches_tanner_components_on_known_css_direct_sums(self):
+        cases = [
+            (15, 14, [(0, 0), (0, 13), (12, 11)], [(0, 0), (3, 7)]),
+            (24, 6, [(6, 0), (0, 1), (0, 2)], [(0, 3), (2, 0), (4, 0)]),
+            (18, 12, [(0, 0), (5, 4)], [(0, 0), (5, 0), (17, 8)]),
+        ]
+        for ell, m, A, B in cases:
+            code = build_bb_code(ell, m, A, B)
+            mine = bicycle_translation_components(ell, m, A, B)
+            assert mine == tanner_components(code)
+            assert len(mine) == bicycle_translation_component_count(ell, m, A, B)
+
+    def test_matches_tanner_components_on_known_pbb_direct_sums(self):
+        cases = [
+            (18, 12, [(0, 0), (4, 2)], [(0, 0), (2, 0), (1, 6)], None, [(0, 0), (2, 0)]),
+            (15, 12, [(0, 0), (2, 4)], [(0, 0), (4, 0), (2, 6)], [(0, 0), (2, 4)], [(0, 0), (4, 0)]),
+        ]
+        for ell, m, A, B, C, D in cases:
+            code = build_pbb_code(ell, m, A, B, C, D)
+            mine = bicycle_translation_components(ell, m, A, B, C, D)
+            assert mine == tanner_components(code)
+            assert len(mine) == bicycle_translation_component_count(ell, m, A, B, C, D)
+
+    def test_partitions_all_qubits(self):
+        ell, m = 15, 14
+        A = [(0, 0), (0, 13), (12, 11)]
+        B = [(0, 0), (3, 7)]
+        components = bicycle_translation_components(ell, m, A, B)
+        all_qubits = sorted(q for c in components for q in c)
+        assert all_qubits == list(range(2 * ell * m))
+
+    def test_empty_a_family_fails_closed(self):
+        with np.testing.assert_raises_regex(ValueError, "nonempty"):
+            bicycle_translation_components(6, 6, [], [(0, 0), (1, 0)])
 
 
 class _CSSMatrixCode:
@@ -299,3 +353,71 @@ class TestConnectivityNonCSS:
         x_only = _NonCSSMatrixCode([[1, 0]])
         z_only = _NonCSSMatrixCode([[0, 1]])
         assert canonical_hash_noncss(x_only) != canonical_hash_noncss(z_only)
+
+
+class TestComponentPresentationDigest:
+    """``component-presentation-v1``, cross-checked against the same named
+    fixtures used for ``decompose``/``components_isomorphic`` above."""
+
+    def test_288_24_12_two_components_agree_under_rref_tanner(self):
+        code = build_bb_code(24, 6, [(6, 0), (0, 1), (0, 2)], [(0, 3), (2, 0), (4, 0)])
+        components = stabilizer_components(code)
+        assert len(components) == 2
+
+        digests = [component_presentation_digest(code, c, method="rref_tanner") for c in components]
+        assert digests[0] == digests[1]
+        assert len(digests[0]) == 64
+        assert all(ch in "0123456789abcdef" for ch in digests[0])
+
+    def test_288_24_12_two_components_agree_under_supplied_tanner(self):
+        # presentation_agrees is True here (stored generators == RREF partition),
+        # so the supplied-presentation path is also exercised and should agree.
+        code = build_bb_code(24, 6, [(6, 0), (0, 1), (0, 2)], [(0, 3), (2, 0), (4, 0)])
+        components = stabilizer_components(code)
+        assert components == tanner_components(code)
+
+        digests = [component_presentation_digest(code, c, method="supplied_tanner") for c in components]
+        assert digests[0] == digests[1]
+
+    def test_method_is_domain_separated_even_when_presentation_agrees(self):
+        # Same component, same underlying colored-Tanner signature (since
+        # presentation_agrees is True), but different envelope "method" ->
+        # the digests must still differ so the two namespaces never collide.
+        code = build_bb_code(24, 6, [(6, 0), (0, 1), (0, 2)], [(0, 3), (2, 0), (4, 0)])
+        component = stabilizer_components(code)[0]
+        rref_digest = component_presentation_digest(code, component, method="rref_tanner")
+        supplied_digest = component_presentation_digest(code, component, method="supplied_tanner")
+        assert rref_digest != supplied_digest
+
+    def test_432_16_9_four_components_all_agree(self):
+        code = build_bb_code(18, 12, [(0, 0), (5, 4)], [(0, 0), (5, 0), (17, 8)])
+        components = stabilizer_components(code)
+        assert len(components) == 4
+
+        digests = {component_presentation_digest(code, c, method="rref_tanner") for c in components}
+        assert len(digests) == 1
+
+    def test_unknown_method_raises(self):
+        code = build_bb_code(24, 6, [(6, 0), (0, 1), (0, 2)], [(0, 3), (2, 0), (4, 0)])
+        component = stabilizer_components(code)[0]
+        with pytest.raises(ValueError, match="unknown component digest method"):
+            component_presentation_digest(code, component, method="bogus")
+
+    def test_pbb_432_8_10_two_components_agree(self):
+        code = build_pbb_code(
+            18, 12,
+            [(0, 0), (4, 2)],
+            [(0, 0), (2, 0), (1, 6)],
+            None,
+            [(0, 0), (2, 0)],
+        )
+        components = stabilizer_components(code)
+        assert len(components) == 2
+
+        rref_digests = [component_presentation_digest(code, c, method="rref_tanner") for c in components]
+        assert rref_digests[0] == rref_digests[1]
+
+        supplied_digests = [
+            component_presentation_digest(code, c, method="supplied_tanner") for c in components
+        ]
+        assert supplied_digests[0] == supplied_digests[1]
