@@ -12,11 +12,9 @@ operators. Under pure X noise, this is structurally identical to the CSS
 simulation but operates on the full (non-CSS) stabilizer matrix.
 
 Decoder hyperparameter rationale:
-- product-sum BP is the default in the ``ldpc`` package and was used
-  in Bravyi et al. 2024 (arXiv:2308.07915) for related threshold
-  simulations; we keep a single fixed configuration here so the
-  reported threshold is well-defined (an ensemble across product-sum
-  and minimum-sum BP would conflate the two).
+- min-sum BP with a scaling factor of 0.625. product-sum in ldpc 2.4.1
+  can return inf/NaN beliefs (qec-codes/ldpc#103), and OSD then sorts
+  the qubits by them. min-sum has no tanh/log, so it does not happen.
 - ``max_iter = 20`` is a deliberately modest value: BP iterations
   beyond ~10-20 yield diminishing returns at code-capacity rates;
   this is comparable to or higher than common values reported in the
@@ -142,7 +140,8 @@ def run_simulation_noncss(code_spec, error_rates, num_shots, verbose=True):
     decoder = BpOsdDecoder(
         hz_sparse,
         error_rate=0.01,
-        bp_method="product_sum",
+        bp_method="minimum_sum",
+        ms_scaling_factor=0.625,
         max_iter=20,
         osd_method="osd_cs",
         osd_order=7,

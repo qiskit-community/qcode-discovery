@@ -5,18 +5,13 @@ Three codes from Table V "This work" that lack simulation data:
 - [[144,8,12]] CSS (mixed-monomial, wt-6, lattice 12,6)
 - [[360,12,<=20]] PBB non-CSS (lattice 30,6)
 
-Protocol: independent X errors at rate p, BP-OSD (OSD-CS order 7, product-sum,
+Protocol: independent X errors at rate p, BP-OSD (OSD-CS order 7, min-sum,
 20 BP iterations), 100,000 shots per rate. Identical to existing simulations.
 
 Decoder hyperparameter rationale:
-- product-sum BP is the default in the ``ldpc`` package and was used in
-  Bravyi et al. 2024 (arXiv:2308.07915) for threshold simulations of
-  related BB codes; we keep a single fixed configuration here so the
-  reported threshold is well-defined (an ensemble across product-sum
-  and minimum-sum BP would conflate the two).  Our soak-test
-  verification (``tests/soak_test.py``) does run both BP variants for
-  distance estimation, where the goal is finding low-weight logicals
-  rather than estimating a threshold.
+- min-sum BP with a scaling factor of 0.625. product-sum in ldpc 2.4.1
+  can return inf/NaN beliefs (qec-codes/ldpc#103), and OSD then sorts
+  the qubits by them. min-sum has no tanh/log, so it does not happen.
 - ``max_iter = 20`` is a deliberately modest value: BP iterations
   beyond ~10-20 yield diminishing returns at code-capacity rates while
   multiplying simulation cost; it is comparable to or higher than the
@@ -111,7 +106,8 @@ def run_css_simulation(code_spec, error_rates, num_shots, verbose=True):
     decoder = BpOsdDecoder(
         hz_sparse,
         error_rate=0.01,
-        bp_method="product_sum",
+        bp_method="minimum_sum",
+        ms_scaling_factor=0.625,
         max_iter=20,
         osd_method="osd_cs",
         osd_order=7,
@@ -200,7 +196,8 @@ def run_pbb_simulation(code_spec, error_rates, num_shots, verbose=True):
     decoder = BpOsdDecoder(
         hz_sparse,
         error_rate=0.01,
-        bp_method="product_sum",
+        bp_method="minimum_sum",
+        ms_scaling_factor=0.625,
         max_iter=20,
         osd_method="osd_cs",
         osd_order=7,

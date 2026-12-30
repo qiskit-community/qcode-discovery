@@ -156,7 +156,8 @@ def run_simulation_depolarizing(code_spec, error_rates, num_shots, verbose=True)
     decoder = BpOsdDecoder(
         h_sparse,
         error_rate=0.01,
-        bp_method="product_sum",
+        bp_method="minimum_sum",
+        ms_scaling_factor=0.625,
         max_iter=20,
         osd_method="osd_cs",
         osd_order=7,

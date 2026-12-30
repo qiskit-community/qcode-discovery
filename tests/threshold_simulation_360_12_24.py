@@ -1,7 +1,7 @@
 """Code-capacity LER simulation for the [[360,12,<=24]] PBB code.
 
 Mirrors tests/threshold_simulation_noncss.py protocol exactly (BP-OSD with
-product_sum BP, max_iter=20, OSD-CS order 7, code-capacity bit-flip noise),
+min-sum BP (scaling 0.625), max_iter=20, OSD-CS order 7, code-capacity bit-flip noise),
 so the result is directly comparable to the [[360,12,<=20]] data in
 results/threshold_simulation_missing.json.
 
@@ -65,7 +65,8 @@ def main():
     decoder = BpOsdDecoder(
         csr_matrix(hz),
         error_rate=0.01,
-        bp_method="product_sum",
+        bp_method="minimum_sum",
+        ms_scaling_factor=0.625,
         max_iter=20,
         osd_method="osd_cs",
         osd_order=7,
@@ -109,7 +110,7 @@ def main():
         "noise_model": "code_capacity_bit_flip",
         "error_rates": results,
         "total_time_s": round(total, 1),
-        "decoder": "BpOsd(product_sum, max_iter=20, osd_cs order 7)",
+        "decoder": "BpOsd(minimum_sum 0.625, max_iter=20, osd_cs order 7)",
         "seed": args.seed,
     }
     Path(args.out).write_text(json.dumps(out, indent=2))

@@ -102,7 +102,7 @@ the d=2 outlier investigation script is at
 
 ## Threshold Simulations
 
-Code capacity threshold simulations using BP-OSD (OSD-CS order 7, product_sum, 20 BP iterations), 100,000 shots per error rate.
+Code capacity threshold simulations using BP-OSD (OSD-CS order 7, minimum_sum with scaling 0.625, 20 BP iterations), 100,000 shots per error rate.
 
 | Script | Noise model | Code type | Output |
 |--------|-------------|-----------|--------|
