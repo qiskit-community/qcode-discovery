@@ -75,7 +75,8 @@ def main():
     decoder = BpOsdDecoder(
         csr_matrix(h_symp),
         error_rate=0.01,
-        bp_method="product_sum",
+        bp_method="minimum_sum",
+        ms_scaling_factor=0.625,
         max_iter=20,
         osd_method="osd_cs",
         osd_order=7,
@@ -141,7 +142,7 @@ def main():
         "decoder_prior": "iid bit-flip (mismatched; lower bound on optimal threshold)",
         "error_rates": results,
         "total_time_s": round(total, 1),
-        "decoder": "BpOsd(product_sum, max_iter=20, osd_cs order 7) on symplectic [H_z | H_x]",
+        "decoder": "BpOsd(minimum_sum 0.625, max_iter=20, osd_cs order 7) on symplectic [H_z | H_x]",
         "seed": args.seed,
     }
     Path(args.out).write_text(json.dumps(out, indent=2))
